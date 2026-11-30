@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cisco Sustainability Intelligence Briefing — Issue #81 | November 23, 2026</title>
+<style>
+  :root {
+    --cisco-blue: #049fd9;
+    --cisco-light: #00bceb;
+    --cisco-dark: #0d274d;
+    --bg-dark: #0a1628;
+    --card-bg: #111d32;
+    --text-main: #e0e6f0;
+    --text-muted: #8a9bb5;
+    --accent-green: #00d26a;
+    --accent-warm: #ff9f43;
+    --border-subtle: #1a2d4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  a { color: var(--cisco-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+  header {
+    background: linear-gradient(135deg, var(--cisco-dark) 0%, #0a1628 100%);
+    border-bottom: 3px solid var(--cisco-blue);
+    padding: 40px 0;
+    margin-bottom: 32px;
+  }
+  .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .issue-badge {
+    display: inline-block;
+    background: var(--cisco-blue);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 8px; letter-spacing: -0.3px; }
+  .subtitle { color: var(--cisco-light); font-size: 16px; font-weight: 400; }
+  .meta { color: var(--text-muted); font-size: 13px; margin-top: 12px; }
+  .lang-switch { float: right; margin-top: -40px; }
+  .lang-switch a {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--cisco-blue);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--cisco-blue);
+    transition: all 0.2s;
+  }
+  .lang-switch a:hover { background: var(--cisco-blue); color: #fff; text-decoration: none; }
+  .two-col { display: grid; grid-template-columns: 1fr 320px; gap: 32px; }
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cisco-light);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .exec-summary {
+    background: var(--card-bg);
+    border-left: 4px solid var(--cisco-blue);
+    padding: 24px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+  .exec-summary p + p { margin-top: 14px; }
+  .intel-item {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.2s;
+  }
+  .intel-item:hover { border-color: var(--cisco-blue); }
+  .intel-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .intel-title { font-size: 17px; font-weight: 600; color: #fff; line-height: 1.4; flex: 1; }
+  .impact-badge {
+    background: linear-gradient(135deg, var(--accent-green), #00a854);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .impact-badge.high { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); }
+  .intel-summary { color: var(--text-main); font-size: 14.5px; margin-bottom: 14px; }
+  .cisco-relevance {
+    background: rgba(4, 159, 217, 0.08);
+    border-left: 3px solid var(--cisco-blue);
+    padding: 14px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .cisco-relevance strong { color: var(--cisco-light); }
+  .sources { margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+  .sources a { color: var(--cisco-blue); }
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .data-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px;
+    transition: border-color 0.2s;
+  }
+  .data-card:hover { border-color: var(--cisco-blue); }
+  .data-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cisco-light);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .data-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .data-trend { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  .trend-up { color: var(--accent-green); }
+  .trend-down { color: var(--accent-warm); }
+  .data-source { font-size: 11.5px; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 8px; margin-top: 8px; }
+  .data-source a { color: var(--cisco-blue); }
+  .rec-block {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-subtle);
+  }
+  .rec-block h4 { color: var(--cisco-light); font-size: 15px; margin-bottom: 10px; }
+  .rec-block ul { padding-left: 22px; font-size: 14px; }
+  .rec-block li { margin-bottom: 6px; }
+  .sidebar-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .sidebar-card h3 {
+    font-size: 14px;
+    color: var(--cisco-light);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .signal {
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .signal:last-child { border-bottom: none; }
+  .signal strong { color: #fff; display: block; margin-bottom: 3px; }
+  .signal .source { font-size: 11.5px; color: var(--text-muted); }
+  .signal .source a { color: var(--cisco-blue); }
+  .event-row { font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+  .event-row:last-child { border-bottom: none; }
+  .event-date { color: var(--cisco-blue); font-weight: 600; font-size: 12px; }
+  .topic-chip {
+    display: inline-block;
+    background: rgba(4, 159, 217, 0.1);
+    border: 1px solid rgba(4, 159, 217, 0.3);
+    color: var(--cisco-light);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+  .core-source {
+    font-size: 12.5px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .core-source:last-child { border-bottom: none; }
+  .core-source a { color: var(--cisco-blue); }
+  .methodology-note {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 22px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+  }
+  .methodology-note h4 {
+    color: var(--cisco-light);
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .methodology-note ul { padding-left: 20px; margin-top: 8px; }
+  .methodology-note li { margin-bottom: 5px; }
+  .methodology-note a { color: var(--cisco-blue); }
+  footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 24px 0;
+    margin-top: 32px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--cisco-blue); }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .data-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="lang-switch">
+      <a href="cisco_sustainability_briefing_zh.html">中文版</a>
+    </div>
+    <span class="issue-badge">Issue #81 · November 23, 2026</span>
+    <h1>Cisco Sustainability Intelligence Briefing</h1>
+    <p class="subtitle">Cisco turns static carbon footprints into dynamic ones as grids decarbonize; China and ASEAN formalize a seven-pillar energy partnership to accelerate the ASEAN Power Grid; and at COP31, the AI data-center conversation moves beyond PUE to water, waste and land</p>
+    <p class="meta">Coverage window: November 16 – November 22, 2026 · Search language: English · Theme count: 5 · For: dit2@cisco.com</p>
+  </div>
+</header>
+
+<div class="container">
+<div class="two-col">
+
+<div class="main-col">
+
+<!-- ============================ EXECUTIVE SUMMARY ============================ -->
+<div class="section">
+  <div class="section-title">Executive Summary</div>
+  <div class="exec-summary">
+    <p>This week's headline for Cisco is inward-facing and structural: on November 18, Cisco published its dynamic product carbon footprint (PCF) methodology — moving beyond static, single-number PCFs by isolating the supplier Scope 2 electricity behind hotspot components (printed circuit boards, integrated circuits, test and assembly), then using IEA grid data and projections to backcast historical footprints and forecast future reductions as grids decarbonize. Fraunhofer has critically reviewed the static methodology for ISO 14067 alignment, with a review of the dynamic calculation planned next. The data is operationalized through the price list API for partners and the Product Sustainability API for customers — meaning customer Scope 3 accounting for Cisco hardware now explicitly rewards supplier grid decarbonization.</p>
+    <p>Externally, the regional frame hardened. At the 29th China–ASEAN Summit in Manila (November 16), China and ASEAN signed a joint declaration establishing a China–ASEAN Energy Partnership across seven pillars — including support for the ASEAN Power Grid, joint interconnection planning studies, cross-border power trading market mechanisms, new-type storage and demand-side flexibility, and the first explicit exploration of cross-border renewable energy certificate (REC) mutual recognition. And at COP31 in Antalya, Cisco's Chief Sustainability Officer Colin Seward joined the "Making AI Infrastructure Sustainable" panel, where industry leaders argued that PUE is no longer enough: Schneider Electric's framework now tracks five impact areas (energy, GHG, water, waste, land), while the IEA projects data-center electricity rising from ~485 TWh in 2025 to ~950 TWh by 2030. The through-line for Cisco: carbon data is becoming dynamic and supplier-linked, green attributes are becoming tradable across SEA borders, and the AI infrastructure boom is pulling water and nature metrics into the same scorecard as energy.</p>
+  </div>
+</div>
+
+<!-- ============================ TOP 3 INTELLIGENCE ============================ -->
+<div class="section">
+  <div class="section-title">Top 3 Actionable Intelligence Items</div>
+
+  <div class="intel-item">
+    <div class="intel-header">
+      <div class="intel-title">1. Cisco publishes dynamic PCF methodology — carbon footprints that backcast and forecast grid decarbonization</div>
+      <span class="impact-badge high">Impact 9.3</span>
+    </div>
+    <div class="intel-summary">
+      On November 18, Cisco detailed how it evolved its product carbon footprint (PCF) data beyond static estimates. Led by Michael King (senior leader, carbon accounting and analytics), the methodology: (1) identifies hotspot components — printed circuit boards, integrated circuits, and test/assembly energy; (2) isolates the supplier Scope 2 electricity embedded in those hotspots; and (3) dynamically adjusts PCFs using global grid data and projections from the IEA — backcasting historical PCFs to match a customer's base year and forecasting future reductions as grids clean up. Fraunhofer has critically reviewed the static methodology for alignment with ISO 14067, and a review of the dynamic calculation is planned. Delivery is already operational: PCF data via Cisco's price list API for eligible partner products, and via the Product Sustainability API for customers, with third-party data-aggregator partnerships under exploration to improve ecosystem consistency.
+    </div>
+    <div class="cisco-relevance">
+      <strong>Cisco relevance:</strong> This is our own methodology maturing into a market-facing standard. The hotspot logic (PCB + IC manufacturing electricity) is exactly the supplier Scope 2 exposure we target in Vietnam, Taiwan and China — dynamic PCFs now visibly credit supplier grid decarbonization and renewable procurement (DPPA/PPA, rooftop solar) in customer-facing numbers. The Fraunhofer → ISO 14067 validation path is the template for making FY27 supplier PCF data defensible, and the Product Sustainability API gives us a ready channel to push methodology expectations down to EMS/ODM partners.
+    </div>
+    <div class="sources">Source: <a href="https://www.3blmedia.com/news/beyond-static-estimates-how-ciscos-product-carbon-footprint-feature-tracks-decarbonizing-grid" target="_blank" rel="noopener">3BL Media (Cisco) ↗</a> · Verified November 23, 2026</div>
+  </div>
+
+  <div class="intel-item">
+    <div class="intel-header">
+      <div class="intel-title">2. China–ASEAN Energy Partnership launched — seven pillars covering the ASEAN Power Grid, storage and cross-border REC mutual recognition</div>
+      <span class="impact-badge">Impact 8.8</span>
+    </div>
+    <div class="intel-summary">
+      At the 29th China–ASEAN Summit in Manila on November 16, China and ASEAN member states signed the Joint Declaration on Building the China–ASEAN Energy Partnership (released via China's MFA on November 20). Seven cooperation areas: (1) mechanisms — exploring a first China–ASEAN Energy Ministers Meeting in 2027; (2) energy supply-chain cooperation with localization requirements; (3) civil nuclear and energy technology innovation, including offshore wind, ocean energy, green hydrogen and new-type storage; (4) regional grid interconnection supporting the ASEAN Power Grid — joint planning studies, cross-border power trading market mechanisms built on the ongoing ASEAN cross-border trading framework joint study, plus new-type storage and demand-side flexibility; (5) practical cooperation via the China–ASEAN Clean Energy Cooperation Center (executed by China Renewable Energy Engineering Institute and the ASEAN Centre for Energy), including demonstration projects, REC tracking/ accounting exchange, and exploration of regional REC cooperation with possible cross-border mutual recognition; (6) capacity building; (7) financing via the China–ASEAN Investment Cooperation Fund and multilateral channels.
+    </div>
+    <div class="cisco-relevance">
+      <strong>Cisco relevance:</strong> This is the strongest institutional signal yet for SEA supplier renewable procurement. Cross-border REC mutual recognition (explicitly floated in pillar 5) would let suppliers in Vietnam, Laos and Cambodia monetize green attributes beyond national borders — directly relevant to our Vietnam DPPA/PPA workstream and Taiwan/ Korea SCC strategy. Grid interconnection and storage commitments also de-risk the curtailment and reliability concerns that make suppliers hesitant to sign long-term renewable contracts.
+    </div>
+    <div class="sources">Source: <a href="https://finance.sina.com.cn/jjxw/2026-11-20/doc-inizixmn4014836.shtml" target="_blank" rel="noopener">Xinhua/MFA full text via Sina Finance ↗</a> · Verified November 23, 2026</div>
+  </div>
+
+  <div class="intel-item">
+    <div class="intel-header">
+      <div class="intel-title">3. At COP31, Cisco's CSO joins the "Making AI Infrastructure Sustainable" panel — the data-center scorecard expands beyond PUE to water, waste and land</div>
+      <span class="impact-badge">Impact 8.3</span>
+    </div>
+    <div class="intel-summary">
+      At COP31 in Antalya, Kyndryl's SVP of Global Citizenship &amp; Sustainability Faith Taylor (November 17 interview) reported from the "Making AI Infrastructure Sustainable" panel, which featured Cisco Chief Sustainability Officer Colin Seward, GeSI CEO Luis Neves, UNFCCC Adaptation Director Youssef Nassef and Schneider Electric's Colette Munro. Key messages: average PUE has been flat for six years, so next gains must come from clean power and generation-paired batteries; Schneider's Data Centre Sustainability Metrics framework tracks five impact areas — energy, GHG emissions, water, waste and land; and the IEA projects data-center electricity use rising from ~485 TWh in 2025 to ~950 TWh by 2030. Cisco — a founding GeSI member — was highlighted for Silicon One chip efficiency, energy management tools exposing consumption/GHG/carbon intensity, and reusing or recycling more than 99% of returned equipment. Community "social license" is now a business constraint: delaying a typical 60 MW data center can cost developers up to US$14M per month.
+    </div>
+    <div class="cisco-relevance">
+      <strong>Cisco relevance:</strong> Our CSO is shaping the COP31 AI-infrastructure narrative at the moment AI demand is driving Cisco's growth (+43% networking revenue). The expansion of data-center KPIs to water, waste and land validates folding water metrics into our supplier scorecards and FY27 water SOP; the 99% reuse/recycle figure and Silicon One efficiency are ready-made proof points for the "Decarbonizing Our Shared Supply Chain" narrative and the Vietnam Energy Forum talk.
+    </div>
+    <div class="sources">Source: <a href="https://sustainabilitymag.com/news/kyndryls-cop31-insights-defining-sustainable-data-centres" target="_blank" rel="noopener">Sustainability Magazine ↗</a> · Verified November 23, 2026</div>
+  </div>
+
+</div>
+
+<!-- ============================ KEY DATA POINTS ============================ -->
+<div class="section">
+  <div class="section-title">Key Data Points</div>
+  <div class="data-grid">
+    <div class="data-card">
+      <div class="data-value">US$18.52B</div>
+      <div class="data-label">Cisco Q1 FY27 revenue (quarter ended Oct 24, 2026), net income US$4.55B</div>
+      <div class="data-trend trend-up">▲ +24% YoY (+59% net income)</div>
+      <div class="data-source">Source: <a href="https://m.21jingji.com/timeline/b17dd1a9e6c30c39db5ea56611d34e21.html" target="_blank" rel="noopener">21Finance ↗</a></div>
+    </div>
+    <div class="data-card">
+      <div class="data-value">+43.3%</div>
+      <div class="data-label">Cisco networking revenue growth to US$11.13B, driven by AI infrastructure (Silicon One systems, optics) and data-center switching</div>
+      <div class="data-trend trend-up">▲ Up from US$7.77B a year ago</div>
+      <div class="data-source">Source: <a href="https://m.21jingji.com/timeline/b17dd1a9e6c30c39db5ea56611d34e21.html" target="_blank" rel="noopener">21Finance ↗</a></div>
+    </div>
+    <div class="data-card">
+      <div class="data-value">&gt;99%</div>
+      <div class="data-label">Cisco returned equipment that is reused or recycled — cited at COP31 as circular-economy proof point</div>
+      <div class="data-trend trend-up">● Maintained at scale</div>
+      <div class="data-source">Source: <a href="https://sustainabilitymag.com/news/kyndryls-cop31-insights-defining-sustainable-data-centres" target="_blank" rel="noopener">Sustainability Magazine ↗</a></div>
+    </div>
+    <div class="data-card">
+      <div class="data-value">950 TWh</div>
+      <div class="data-label">IEA projection of global data-center electricity use by 2030 — roughly doubling from ~485 TWh in 2025</div>
+      <div class="data-trend trend-up">▲ ~2× by 2030</div>
+      <div class="data-source">Source: <a href="https://sustainabilitymag.com/news/kyndryls-cop31-insights-defining-sustainable-data-centres" target="_blank" rel="noopener">Sustainability Magazine ↗</a></div>
+    </div>
+    <div class="data-card">
+      <div class="data-value">85.3%</div>
+      <div class="data-label">Share of Cathay Financial's financed companies with water-management mechanisms — via TNFD LEAP + ENCORE analysis, water ranked highest natural dependency</div>
+      <div class="data-trend trend-up">▲ Expanded to all industries</div>
+      <div class="data-source">Source: <a href="https://line.today/tw/v3/article/YapoO0p" target="_blank" rel="noopener">MoneyDJ via LINE Today ↗</a></div>
+    </div>
+    <div class="data-card">
+      <div class="data-value">1.1B+ L</div>
+      <div class="data-label">PepsiCo China water replenished to high water-risk basins over four years — WRI-based risk targeting; Xi'an wetland project treated 580M L in year one (reported Nov 11)</div>
+      <div class="data-trend trend-up">▲ AWS Platinum at Beijing plant</div>
+      <div class="data-source">Source: <a href="https://www.cet.com.cn/wzsy/sy/10669117.shtml" target="_blank" rel="noopener">China Economic Times Net ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ STRATEGIC RECOMMENDATIONS ============================ -->
+<div class="section">
+  <div class="section-title">Strategic Recommendations</div>
+  <div class="rec-block">
+    <h4>Short-term (0–3 months)</h4>
+    <ul>
+      <li>Anchor FY27 supplier PCF data requests in Cisco's new dynamic PCF methodology: ask top EMS/ODM and PCB suppliers for supplier-specific grid emission factors and renewable-procurement plans, so their decarbonization is credited in customer-facing PCFs rather than averaged away.</li>
+      <li>Use the Product Sustainability API and price list API outputs as the data backbone for supplier engagement — build the Module 5.11 SOP around API-delivered PCF data and the Fraunhofer/ISO 14067 validation pathway as the credibility benchmark.</li>
+      <li>Map which SEA suppliers stand to benefit from China–ASEAN REC mutual recognition and ASEAN Power Grid trading mechanisms; flag Vietnam-based suppliers for early DPPA positioning ahead of the proposed 2027 Energy Ministers Meeting.</li>
+      <li>Benchmark the FY27 supplier water scorecard against Cathay's 85.3% water-management coverage and Schneider's five-metric data-center framework (energy, GHG, water, waste, land).</li>
+    </ul>
+  </div>
+  <div class="rec-block">
+    <h4>Mid-term (3–12 months)</h4>
+    <ul>
+      <li>Pursue third-party (Fraunhofer-style) validation of our supplier-facing PCF and water methodologies, positioning Cisco as the standard-setter for dynamic, grid-aware Scope 3 data in the EMS/ODM ecosystem.</li>
+      <li>Prepare a REC mutual-recognition readiness assessment for Vietnam/Laos/Cambodia supplier clusters, timed to the ASEAN cross-border trading framework study and 2027 China–ASEAN Energy Ministers Meeting.</li>
+      <li>Add a data-center water-risk module to the FY27 water SOP: IEA's 2× data-center electricity trajectory makes water KPIs (beyond PUE) a near-certain customer and regulator ask; align with the Antalya AI Pledge and GeSI Sustainable Data Centers Blueprint.</li>
+      <li>Package Silicon One efficiency, &gt;99% reuse/recycle and dynamic PCF into the Vietnam Energy Forum and MSFT summit narratives as proof that shared-supply-chain decarbonization is measurable.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ METHODOLOGY ============================ -->
+<div class="section">
+  <div class="section-title">Methodology Notes</div>
+  <div class="methodology-note">
+    <h4>Sources &amp; Verification</h4>
+    <ul>
+      <li>Coverage window: November 16 – November 22, 2026. English-language search across five themes: Vietnam DPPA policy (Decree 57 / Resolution 253 / two-part tariff), SEA green energy &amp; grid interconnection, Cisco sustainability &amp; ESG, supply-chain water stewardship (TNFD/WRI), carbon neutrality &amp; net-zero.</li>
+      <li>All cited URLs were individually fetched and verified accessible on November 23, 2026. No fictional or unconfirmed links are used.</li>
+      <li>The PepsiCo China water replenishment event was announced November 11, 2026 (slightly before this window) and covered during the reporting week; date noted for accuracy.</li>
+      <li><strong>Full source list:</strong>
+        <br>1. Cisco dynamic PCF methodology — <a href="https://www.3blmedia.com/news/beyond-static-estimates-how-ciscos-product-carbon-footprint-feature-tracks-decarbonizing-grid" target="_blank" rel="noopener">3BL Media ↗</a>
+        <br>2. China–ASEAN Energy Partnership Joint Declaration (full text) — <a href="https://finance.sina.com.cn/jjxw/2026-11-20/doc-inizixmn4014836.shtml" target="_blank" rel="noopener">Sina Finance ↗</a>
+        <br>3. COP31 sustainable data-centre panel (Cisco CSO) — <a href="https://sustainabilitymag.com/news/kyndryls-cop31-insights-defining-sustainable-data-centres" target="_blank" rel="noopener">Sustainability Magazine ↗</a>
+        <br>4. Cisco Q1 FY27 results — <a href="https://m.21jingji.com/timeline/b17dd1a9e6c30c39db5ea56611d34e21.html" target="_blank" rel="noopener">21Finance ↗</a>
+        <br>5. COP31 overtime / climate finance analysis — <a href="https://www.cnfin.com/hg-lb/detail/20261121/4498562_1.html" target="_blank" rel="noopener">Xinhua Finance (CNFIN) ↗</a>
+        <br>6. "Green Chain Together" supply-chain initiative (COP31 China Pavilion) — <a href="https://app.myzaker.com/news/article.php?pk=6b01647cb15ec0187c4433fe" target="_blank" rel="noopener">21st Century Business Herald via ZAKER ↗</a>
+        <br>7. Cathay Financial TNFD climate &amp; nature report — <a href="https://line.today/tw/v3/article/YapoO0p" target="_blank" rel="noopener">MoneyDJ via LINE Today ↗</a>
+        <br>8. PepsiCo China water stewardship results — <a href="https://www.cet.com.cn/wzsy/sy/10669117.shtml" target="_blank" rel="noopener">China Economic Times Net ↗</a>
+      </li>
+      <li><strong>Impact Score criteria:</strong> strategic alignment with Cisco sustainability goals (40%), actionability for FY27 programs (30%), time sensitivity of the window (30%). Scale 0–10.</li>
+      <li><strong>Limitations:</strong> The China–ASEAN declaration analysis is based on the full official text via MFA/Sina; the COP31 final outcome was still pending (overtime) at coverage close — monitor closing documents before citing summit results externally.</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /main-col -->
+
+<div class="sidebar">
+
+  <div class="sidebar-card">
+    <h3>⚡ Quick Signals</h3>
+    <div class="signal">
+      <strong>COP31 goes into overtime</strong>
+      Closing plenary missed the Nov 20 deadline; 20+ hours overtime with no final text as of Nov 21. Climate-finance gap is the core dispute — 2024 international public adaptation funding reached only US$28.2–31.7B (+US$1B YoY).
+      <div class="source">Source: <a href="https://www.cnfin.com/hg-lb/detail/20261121/4498562_1.html" target="_blank" rel="noopener">Xinhua Finance ↗</a></div>
+    </div>
+    <div class="signal">
+      <strong>"Green Chain Together" initiative (Nov 19)</strong>
+      At COP31's China Pavilion, Chinese institutions and partners launched the Global Green Low-Carbon Supply Chain Initiative — a shared full-life-cycle environmental data foundation, common evaluation rules, and certification mutual recognition.
+      <div class="source">Source: <a href="https://app.myzaker.com/news/article.php?pk=6b01647cb15ec0187c4433fe" target="_blank" rel="noopener">21st Century Business Herald ↗</a></div>
+    </div>
+    <div class="signal">
+      <strong>EVN monthly performance published</strong>
+      Vietnam Electricity released its October 2026 performance and November objectives — the monthly rhythm to watch for DPPA-relevant grid and market updates.
+      <div class="source">Source: <a href="https://en.evn.com.vn/" target="_blank" rel="noopener">EVN English portal ↗</a></div>
+    </div>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>📅 Upcoming Events</h3>
+    <div class="event-row"><span class="event-date">Late Nov 2026</span><br>COP31 extended closing sessions — final text on climate finance, adaptation and just transition</div>
+    <div class="event-row"><span class="event-date">2027 (proposed)</span><br>First China–ASEAN Energy Ministers Meeting, per the joint declaration</div>
+    <div class="event-row"><span class="event-date">Dec 2026</span><br>Vietnam competitive wholesale market design due (Resolution 361/NQ-CP countdown)</div>
+    <div class="event-row"><span class="event-date">FY27</span><br>Fraunhofer review of Cisco's dynamic PCF calculation planned</div>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>🏷 Topics Covered</h3>
+    <span class="topic-chip">Cisco Dynamic PCF</span>
+    <span class="topic-chip">Scope 3 / Supplier Data</span>
+    <span class="topic-chip">China–ASEAN Energy Partnership</span>
+    <span class="topic-chip">ASEAN Power Grid</span>
+    <span class="topic-chip">Cross-border REC</span>
+    <span class="topic-chip">COP31 &amp; AI Data Centers</span>
+    <span class="topic-chip">TNFD / Water LEAP</span>
+    <span class="topic-chip">Water Replenishment (WRI/AWS)</span>
+    <span class="topic-chip">Net Zero FY27</span>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>🔗 Core Sources</h3>
+    <div class="core-source"><a href="https://www.3blmedia.com/news/beyond-static-estimates-how-ciscos-product-carbon-footprint-feature-tracks-decarbonizing-grid" target="_blank" rel="noopener">3BL Media (Cisco) ↗</a> — dynamic PCF methodology</div>
+    <div class="core-source"><a href="https://finance.sina.com.cn/jjxw/2026-11-20/doc-inizixmn4014836.shtml" target="_blank" rel="noopener">Sina Finance (MFA) ↗</a> — China–ASEAN declaration</div>
+    <div class="core-source"><a href="https://sustainabilitymag.com/news/kyndryls-cop31-insights-defining-sustainable-data-centres" target="_blank" rel="noopener">Sustainability Magazine ↗</a> — COP31 data-centre panel</div>
+    <div class="core-source"><a href="https://m.21jingji.com/timeline/b17dd1a9e6c30c39db5ea56611d34e21.html" target="_blank" rel="noopener">21Finance ↗</a> — Cisco Q1 FY27</div>
+    <div class="core-source"><a href="https://www.cnfin.com/hg-lb/detail/20261121/4498562_1.html" target="_blank" rel="noopener">Xinhua Finance ↗</a> — COP31 overtime</div>
+    <div class="core-source"><a href="https://app.myzaker.com/news/article.php?pk=6b01647cb15ec0187c4433fe" target="_blank" rel="noopener">21st Century Business Herald ↗</a> — Green Chain Together</div>
+    <div class="core-source"><a href="https://line.today/tw/v3/article/YapoO0p" target="_blank" rel="noopener">MoneyDJ / LINE Today ↗</a> — Cathay TNFD report</div>
+    <div class="core-source"><a href="https://www.cet.com.cn/wzsy/sy/10669117.shtml" target="_blank" rel="noopener">China Economic Times Net ↗</a> — PepsiCo water results</div>
+  </div>
+
+</div><!-- /sidebar -->
+</div><!-- /two-col -->
+</div><!-- /container -->
+
+<footer>
+  <p>Cisco Sustainability Intelligence Briefing · Issue #81 · Published November 23, 2026 · Coverage: November 16–22, 2026</p>
+  <p style="margin-top:6px;">Internal use only · <a href="mailto:dit2@cisco.com">dit2@cisco.com</a> · <a href="index.html">Archive &amp; past issues</a></p>
+</footer>
+</body>
+</html>
