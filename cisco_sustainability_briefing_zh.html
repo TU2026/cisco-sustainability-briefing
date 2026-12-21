@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cisco 可持续发展情报简报 — 第83期</title>
+    <title>Cisco 可持续发展情报简报 — 第84期</title>
     <style>
         :root {
             --cisco-blue: #049fd9;
@@ -11,6 +11,7 @@
             --cisco-light-blue: #00bceb;
             --bg-dark: #0a1628;
             --bg-card: #0f1f38;
+            --bg-card-hover: #14294a;
             --text-primary: #e8eef5;
             --text-secondary: #94a8bd;
             --border: rgba(4, 159, 217, 0.15);
@@ -28,15 +29,15 @@
         .header { border-bottom: 3px solid var(--cisco-blue); padding: 40px 24px 24px; max-width: 1200px; margin: 0 auto; }
         .header-inner { max-width: 1200px; }
         .kicker { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--cisco-light-blue); font-weight: 700; margin-bottom: 12px; }
-        h1 { font-size: 2.1em; font-weight: 700; color: #ffffff; margin-bottom: 8px; line-height: 1.25; }
+        h1 { font-size: 2.2em; font-weight: 700; color: #ffffff; margin-bottom: 8px; line-height: 1.3; }
         .issue-meta { color: var(--text-secondary); font-size: 0.9em; display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
         .issue-meta span { display: inline-flex; align-items: center; gap: 6px; }
         .issue-num { background: rgba(0,188,235,0.12); border: 1px solid rgba(0,188,235,0.3); color: var(--cisco-light-blue); padding: 2px 12px; border-radius: 14px; font-weight: 600; }
         /* Sections */
         .section { margin-bottom: 44px; }
         .section-title { font-size: 14px; letter-spacing: 2.5px; color: var(--cisco-blue); font-weight: 700; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 22px; }
-        h2.item-title { font-size: 1.3em; color: #ffffff; margin-bottom: 6px; line-height: 1.4; font-weight: 700; }
-        .impact-score { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82em; color: var(--cisco-light-blue); background: rgba(0,188,235,0.1); border: 1px solid rgba(0,188,235,0.25); padding: 4px 12px; border-radius: 14px; margin: 8px 0 14px; font-weight: 600; }
+        h2.item-title { font-size: 1.3em; color: #ffffff; margin-bottom: 6px; line-height: 1.45; font-weight: 700; }
+        .impact-score { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85em; color: var(--cisco-light-blue); background: rgba(0,188,235,0.1); border: 1px solid rgba(0,188,235,0.25); padding: 4px 12px; border-radius: 14px; margin: 8px 0 14px; font-weight: 600; }
         .impact-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
         .impact-fill { height: 100%; background: linear-gradient(90deg, var(--cisco-blue), var(--cisco-light-blue)); border-radius: 2px; }
         p { color: var(--text-primary); margin-bottom: 14px; font-size: 1.0em; }
@@ -88,11 +89,11 @@
     <div class="header">
         <div class="header-inner">
             <div class="kicker">Cisco 可持续发展情报简报 · 每周一更新</div>
-            <h1>CDP"双A"标杆，遇上越南完整电价体系</h1>
+            <h1>越南改写直购电规则，思科把能耗指标置于可持续战略核心</h1>
             <div class="issue-meta">
-                <span class="issue-num">第 83 期</span>
-                <span>覆盖时段：2026年12月7日 – 13日</span>
-                <span>发布日期：2026年12月14日</span>
+                <span class="issue-num">第 84 期</span>
+                <span>覆盖时段：2026年12月14日 – 20日</span>
+                <span>发布日期：2026年12月21日</span>
                 <span>Cisco GSC 可持续发展团队 · 内部参考</span>
             </div>
         </div>
@@ -103,43 +104,43 @@
             <!-- 执行摘要 -->
             <div class="section">
                 <div class="section-title">执行摘要</div>
-                <p>本周 CDP 发布 2026 年度企业评级，最突出的数字是"稀缺"：仅 6% 的参评企业进入气候 A List，而同时在气候变化与水安全两个维度获得最高"A"级的企业只有 244 家——仅占参评企业的 1.3%。超过 4.3 万家企业受 540 余家投资机构（管理资产逾 110 万亿美元）邀请参与披露。亚洲电子与 ICT 企业在本周公告中格外集中：佳能（12 月 4 日）、晶澳（12 月 8 日）、京东方与南亚科（12 月 9 日）、中兴（12 月 9 日，连续四年获气候 A、跻身全球前 5%）以及联想。它们的水风险管理方法已趋同：用世界资源研究所（WRI）的 Aqueduct 工具与 WWF 水风险过滤器对厂区水压力进行交叉验证，再将水管理向上游延伸至供应商记分卡。这正是思科正在写入 FY27 供应商水 SOP 的"地理位置风险"与披露阈值逻辑。</p>
-                <p>第二条信号关乎定价。越南工贸部已完成 2026 年全套发电电价框架：燃煤发电上限设为 1,655.19 越盾/千瓦时（低于 2025 年的 1,705.68），并首次发布独立储能发电电价 3,209.98 越盾/千瓦时，消除了曾令项目停摆的"等待价格上限"瓶颈。叠加老挝 150 MW Phonsaad 光伏配储项目完成 89%、将于 12 月中旬开始向柬埔寨出口，以及 ADB 支持的老挝—越南联合研究瞄准 2030 年 8 GW 跨境电力出口，区域绿电的"轨道"正在铺设。对思科的越南供应商而言，水披露的硬性标杆加上清晰的储能电价，构成脱碳与信息披露罕见的、可操作的窗口期。</p>
+                <p>本周，越南修订《电力法》从新闻标题进入实施细节。12月15日，越南驻加拿大贸易处援引《越南经济时报》发布分析，明确了与企业采购方最相关的条款：直接购电协议（DPPA）交易中的系统成本必须按电网使用量透明分摊，终结了长期困扰屋顶光伏+储能合同的重复收费与交叉补贴模糊地带；电池储能系统（BESS）首次获得完整法律框架，涵盖投资、并网、运营、定价与辅助服务。该法由第16届国会通过，将于2027年6月1日生效（海上风电勘察条款7月1日生效），同时确立了分时零售电价与国家成本补偿机制。背景是到2030年装机容量必须从2026年9月的约9.38万兆瓦翻倍以上至18.3万–23.6万兆瓦。省级层面的落地也在推进：12月16日，西宁省工贸厅为150余家工业用电大户宣讲第57/2025、58/2025号法令及第243/2026号法令修订内容，包括屋顶光伏余电上网比例由20%提高至50%。</p>
+                <p>第二个信号格外直接：数周以来，思科首次成为情报主角。12月17日，思科新闻室发布了对能源网络系统副总裁兼总经理 Denise Lee 的访谈，地点在南极半岛的科考船"麦哲伦探索者号"上——访谈确认思科已在全产品组合中标准化五项关键能耗指标，并介绍了与 Panduit 合作开发的故障管理供电（FMP，触摸安全供电）技术，可省去多次交直流转换与分布式不间断电源（UPS），以及正在制作的纪录片《A Better Way》，倡导更小、更分散、可实现净中性或再生、并且能够"不用水"运行的数据中心。结合12月18日全国能源工作会议上中国宣布煤电发电量占比历史性降至50%以下、每10度电有近4度为绿电，本周传递的信息很清晰：政策轨道与产品级计量轨道正在交汇——这为供应商脱碳与披露打开了一个难得且可操作的窗口。</p>
             </div>
 
             <!-- Top 3 -->
             <div class="section">
                 <div class="section-title">Top 3 本周最值得行动的发现</div>
 
-                <h2 class="item-title">1. CDP 2026 评级落地："双A"（气候+水）成为科技供应链 1.3% 的新标杆</h2>
+                <h2 class="item-title">1. 越南修订《电力法》：终结 DPPA 重复收费，储能首次获得完整法律框架</h2>
                 <div class="impact-score">紧迫性/关联度评分：9.3 / 10</div>
                 <div class="impact-bar"><div class="impact-fill" style="width:93%"></div></div>
-                <p>12 月 7–13 日当周，一批亚洲电子企业陆续公布 CDP 2026 结果，显示领先者极为稀少：仅 6% 的参评企业进入气候 A List，只有 244 家企业（占参评企业 1.3%）在气候变化与水安全两个维度同时获得 A 级。佳能（12 月 4 日）重申其经 SBTi 验证的目标——以 2022 年为基准，2030 年前范围 1、2 减排 42%、范围 3（类别 1、11）减排 25%，2050 年实现范围 1–3 净零。京东方（12 月 9 日）与晶澳（12 月 8 日）均描述了将厂区位置分布图叠加到 WRI 基线水压力地图上、并与 WWF 水风险过滤器交叉验证的做法——京东方 2025 年实施 47 项节水项目、节约 537 万立方米；晶澳循环用水 1,142 万立方米、替代水源取水 195 万立方米。联想签署联合国"CEO 水之使命"（CEO Water Mandate），将水风险管理延伸至上游供应链并纳入供应商可持续评估；中兴（12 月 9 日）记录到运营排放较 2021 年基准下降 46%、连续四年获气候 A；南亚科则列出 PFC 削减 93.6%、范围 1+2 较 2020 年减少 11.2%、可再生电力约占 10%、水回收量达 55.3 亿公升。</p>
+                <p>本周对修订《电力法》（第44/2026/QH16号法律，11月21日通过，2027年6月1日生效；海上风电勘察条款7月1日生效）的解读密集发布。该法将第253/2025/QH15号决议的特殊机制纳入法律，并直指长期阻碍企业绿色电力采购的两大问题。其一，DPPA 系统成本必须按电网使用量透明分摊，防止重复收费与交叉补贴。其二，储能首次获得全面法律依据，覆盖投资、并网、运营、定价与辅助服务。该法还扩大了纳入规划项目的投资政策审批豁免，使中标电价与购电合同条款具有约束力，引入分时零售电价（技术条件允许时也适用于居民用户），并建立了在宏观稳定或社会福利目标下电价未能及时调整时对电力企业的成本补偿机制。规模巨大：按第70-NQ/TW号决议，到2030年装机须达18.3万–23.6万兆瓦、发电量5600亿–6240亿千瓦时，而2026年9月装机仅约9.38万兆瓦；2026年夏季峰值负荷达5.7537万兆瓦，同比增长6%。但实施法令与通告仍待政府及工贸部出台，部分电力设备价格同比上涨20%–40%——因此该法只是起点，而非终点。与此同时，第243/2026号法令已将屋顶光伏余电上网上限由实际逆变器输出电量的20%提高至50%，储能放电也可计入可交易余电。</p>
                 <div class="cisco-relevance">
                     <strong>对思科的重要性</strong>
-                    <p>这些正是思科 EMS/ODM 与零部件体系的直接同业（联想、佳能、中兴、京东方、晶澳、南亚科）。它们趋同采用"WRI Aqueduct + WWF 水风险过滤器"交叉验证，正成为思科 FY27 供应商水 SOP 中"地理位置风险"维度的新兴行业标准；而 1.3% 的双A稀缺性，为 CDP 水安全问卷 Module 5.11 设定供应商披露覆盖率阈值提供了硬性外部对标。"水管理向上游延伸"的表述，也是供应商参与材料的现成话术。</p>
+                    <p>这是本周对思科越南制造及供应商基础意义最大的去风险事件。DPPA 成本透明分摊消除了侵蚀专线与并网绿电经济性的重复收费惩罚；储能的法定框架使屋顶光伏+储能从试点变为可融资的采购路径，用于范围二减排。50%余电上限与分时电价改变了工厂场址的负荷曲线测算，直接关系到FY27供应商水/能源SOP及RE100导向的供应商评分。需注意：实施法令尚未出台，法律2027年6月才生效，因此近期采购决策仍应按现行第57/58/243号法令建模，而非依据未来法条。</p>
                 </div>
-                <div class="source-line"><a class="source" href="https://www.cet.com.cn/cms/show-10682614.html" target="_blank" rel="noopener">中国经济时报 / 佳能 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://finance.sina.com.cn/jjxw/2026-12-09/doc-inkcpaus5642101.shtml" target="_blank" rel="noopener">新浪财经 / 京东方 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://www.zte.com.cn/content/zte-site/www-zte-com-cn/global/about/news/zte-earns-cdps-highest-climate-A-rating-for-fourth-consecutive-year,-ranks-among-global-top-5.html" target="_blank" rel="noopener">中兴通讯 ↗</a></div>
+                <div class="source-line"><a class="source" href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加拿大贸易处 / VnEconomy ↗</a> &nbsp;·&nbsp; <a class="source" href="https://hcmtimes.com/vietnam-s-amended-electricity-law-sets-utility-cost-compensation-and-direct-power-rules-for-june-2027" target="_blank" rel="noopener">Ho Chi Minh Times ↗</a> &nbsp;·&nbsp; <a class="source" href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power ↗</a></div>
 
-                <h2 class="item-title" style="margin-top:36px;">2. 越南补齐 2026 电价体系：煤电上限 1,655.19 越盾/千瓦时，储能首次独立定价</h2>
-                <div class="impact-score">紧迫性/关联度评分：8.9 / 10</div>
-                <div class="impact-bar"><div class="impact-fill" style="width:89%"></div></div>
-                <p>越南工贸部现已批准完整的 2026 年发电价格框架——太阳能、风电、燃气联合循环、燃煤、水电，以及新纳入的独立电池储能。燃煤电价上限为 1,655.19 越盾/千瓦时（不含增值税），低于 2025 年的 1,705.68；测算参数为净容量 1,309.4 MW、自有资金与贷款比 30/70、煤价高于 190 万越盾/吨、汇率 26,378。其他上限：水电 1,110 越盾/千瓦时；燃气联合循环 3,410.64；国有全资燃煤 2,218.95；以及首个专门的独立储能发电电价——依据 2987/QĐ-BCT 号决定（11 月 11 日生效）的 3,209.98 越盾/千瓦时。官方表示，价格体系的完备消除了最大的法律瓶颈，使地方有据可依发布招标文件，并在投资者间开启真正的电价竞争。2026 年前 10 个月，全系统发电量达 2,974 亿千瓦时（同比 +9.8%）：燃煤占 49.7%、水电 24.7%、燃气 7.8%、可再生能源 13.7%、进口电 4%。</p>
+                <h2 class="item-title" style="margin-top:36px;">2. 思科《A Better Way》：全组合能耗指标、故障管理供电与"无水"数据中心愿景</h2>
+                <div class="impact-score">紧迫性/关联度评分：9.0 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:90%"></div></div>
+                <p>12月17日，思科新闻室发布对能源网络系统副总裁兼总经理 Denise Lee 的访谈，录制于南极半岛"麦哲伦探索者号"科考船上——此行由 NTT DATA 与极地探险家 Robert Swan 联合组织，70余位来自企业、学术界与产业界的代表参加，也是 Swan 的最后一次探险。Lee 五年前创立了思科工程可持续发展办公室，她在访谈中确认，思科已在全产品组合中建立五项关键能耗指标，并以法规与合规数据为支撑。她还详细介绍了故障管理供电（FMP）——在以太网供电（PoE）基础上发展的触摸安全供电技术，与 Panduit 合作推出交换机方案，可消除多次交直流转换和分布式UPS，在提升安全性与效率的同时减少材料使用、简化安装。这两项技术均出现在思科正在制作的纪录片《A Better Way》中，该片旨在推动更小、更分散、净中性或再生型的数据中心，并明确提出可"不用水"运行。NTT 是思科35年的合作伙伴，也是FMP早期支持者，双方正面向AI时代关键基础设施开发集成方案。此访谈延续了12月8日CSO Colin Seward 发布的《Plan for Possible》更新：三大支柱（产品与价值链、基础设施系统、社区与生态系统）、100%新产品及包装纳入循环设计原则，以及FY25按采购额计88%的元器件、制造与物流供应商设有公开的绝对温室气体减排目标。</p>
                 <div class="cisco-relevance">
                     <strong>对思科的重要性</strong>
-                    <p>完整的电价体系——尤其是可融资的独立储能电价——为越南供应商采购"屋顶光伏+储能"DPPA 及测算范围 2 减排提供了具体的财务基础。燃煤目前仍供应约 50% 电力，意味着电网排放因子短期内无法单靠自身快速下降；自建绿电加储能仍是思科制造基地可信的脱碳路径，而新的电价上限将其从政策意图推进到可投资的计算。</p>
+                    <p>这是一手战略信号，而非第三方评论。五项标准化能耗指标与可持续发展数据基础，正是FY27供应商计划所需的可比性底座——否则供应商产品碳足迹与用水数据只能是零散陈述。FMP"省去分布式UPS、减少转换"的主张与"无水数据中心"叙事，为思科面向超大规模客户及ESG评级供应商谈范围二与用水强度提供了可信的产品语言。"思科及供应商运营所在地"与社区/生态系统支柱的明确关联，为把供应商水管理纳入同一报告主干（而非另做一套幻灯片）打开了入口。</p>
                 </div>
-                <div class="source-line"><a class="source" href="https://news.qq.com/rain/a/20261208A02RQP00" target="_blank" rel="noopener">腾讯新闻 / 青年报 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://www.energy-box.com/post/vietnam-establishes-first-dedicated-pricing-framework-for-standalone-battery-energy-storage" target="_blank" rel="noopener">Energy Box ↗</a></div>
+                <div class="source-line"><a class="source" href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 / Colin Seward ↗</a></div>
 
-                <h2 class="item-title" style="margin-top:36px;">3. 跨境电网与储能提速：老挝光储向柬埔寨出口，ADB 支持 8 GW 老挝—越南研究</h2>
-                <div class="impact-score">紧迫性/关联度评分：8.6 / 10</div>
-                <div class="impact-bar"><div class="impact-fill" style="width:86%"></div></div>
-                <p>位于老挝占巴塞省孔县的 150 MW Phonsaad 光伏电站配套电池储能项目已完成 89%，计划在 2026 年 12 月中旬商运，通过跨境输电线路向柬埔寨输送清洁电力，与新投运的 168 MW Paksong 水电站并肩运行——这是东盟电网（APG）的一块具体积木。另据报道，老挝与越南已同意在 ADB 支持下开展电力基础设施、法规与贸易机制的联合研究，以扩大跨境电力贸易；两国已签署谅解备忘录，目标到 2030 年老挝向越南出口至少 8 GW，研究将评估 2040 年前新建输电线路的可行性及实现 2030 目标所需的国内电网升级项目。背景是第九版东盟能源展望（AEO9）：基准情景下区域能源需求在 2025–2060 年间翻两番，2026–2040 年需逾 3,200 亿美元输配电投资；仅 APG 互联管道到 2040 年就需约 270 亿美元，最雄心情景需新增约 3,416 GW 装机。然而东盟能源中心（ACE）2026 年 2–9 月的调查发现，仅 32% 的公用事业开展系统性气候风险评估——输电线路是首要关注点。</p>
+                <h2 class="item-title" style="margin-top:36px;">3. 老挝光储进入二期：150兆瓦交流侧 + 45兆瓦时储能，水电联动在即；中老"证电合一"跨境交易落地</h2>
+                <div class="impact-score">紧迫性/关联度评分：8.7 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:87%"></div></div>
+                <p>本周详细报道的老挝占巴塞省孔县 Phonsa-at 可再生能源项目，正在检验跨境清洁电力能否"足够稳定"以支撑长期企业购电协议。项目由 Charoen Sekong Energy（CSE）全额投资，约1.58亿美元、占地229公顷，安装251,216块720瓦双面组件，装机181兆瓦（直流侧）/150兆瓦（交流侧）。一期于12月7日投运，向柬埔寨国家电力公司（EDC）输送100兆瓦电力，配套22.5兆瓦时储能；计划于12月15日启动的二期将交流侧提升至150兆瓦、储能增至45兆瓦时；计划2027年1月15日启动的三期将与168兆瓦 Nam Pakxong 水电站联合运行，形成"光伏+储能+水电"联合调度。全部建成后预计年发电量约2.93亿千瓦时、年收入约2300万美元。柬埔寨已表示计划自2026年起增加从老挝进口300兆瓦光伏及水电，EDC、老挝国家电力与东盟能源中心已于5月签署跨境电网联合研究框架协议。中老走廊并行迎来里程碑：中广核老挝北部100万千瓦光伏基地完成全国首单"证电合一"跨境绿电交易，10万千瓦时清洁电力以实体形式送入云南并同步划转绿证——此前老挝工贸部于7月31日确认中国绿证核发，中国国家能源局于9月18日批复同意回送电量核发绿证。</p>
                 <div class="cisco-relevance">
                     <strong>对思科的重要性</strong>
-                    <p>8 GW 老挝进口目标与 APG 建设，扩大了越南、泰国供应商跨境绿电采购（绿证或 PPA）的中期选择。但 32% 的气候风险评估覆盖率是一个警示：电网对干旱与洪水的物理韧性，仍是供应商厂址的连续性隐患——直接强化了 FY27 供应商 SOP 中的地理位置/水风险筛查，也呼应了 ACE 关于"APG 互联应作为首批联合气候风险评估对象"的建议。</p>
+                    <p>"稳定到可签约"是跨境绿电进入供应商RE100与DPPA策略的门槛，而"光伏+储能+水电"调度组合正是实现路径——45兆瓦时储能用于平滑傍晚高峰，而非简单搬移电量。对思科泰国与越南供应商布局而言，老挝—柬埔寨及中老走廊扩大了屋顶光伏之外的中长期REC/PPA选择。"证电合一"模式对Module 5.11式披露尤为相关：环境权益与实体交割绑定，降低范围二声明的重复计算风险，可作为审核供应商可再生电力凭证时的参考先例。</p>
                 </div>
-                <div class="source-line"><a class="source" href="https://laospost.com/southern-laos-solar-power-project-for-electricity-export-to-cambodia-reaches-eighty-nine-percent-completion" target="_blank" rel="noopener">LaosPost ↗</a> &nbsp;·&nbsp; <a class="source" href="https://zh.vietnamplus.vn/article-post272266.vnp" target="_blank" rel="noopener">越通社 / ADB ↗</a> &nbsp;·&nbsp; <a class="source" href="https://asian-power.com/power-utility/in-focus/asean-needs-320b-in-grid-investment-energy-demand-quadruples" target="_blank" rel="noopener">Asian Power / AEO9 ↗</a></div>
+                <div class="source-line"><a class="source" href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://news.goalfore.cn/latest/detail/111325.html" target="_blank" rel="noopener">国复咨询 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://finance.sina.com.cn/wm/2026-12-05/doc-inkcahsu8131901.shtml" target="_blank" rel="noopener">新浪财经 / 中广核 ↗</a></div>
             </div>
 
             <!-- 关键数据点 -->
@@ -147,40 +148,40 @@
                 <div class="section-title">关键数据点</div>
                 <div class="data-grid">
                     <div class="data-card">
-                        <div class="data-metric">1.3% / 244家</div>
-                        <div class="data-label">CDP 双A · 2026</div>
-                        <div class="data-trend">▲ 仅 244 家企业（占参评企业 1.3%）在气候变化与水安全两个维度同时获 A 级——稀缺的领先标杆。</div>
-                        <div class="source-line"><a class="source" href="https://www.cet.com.cn/cms/show-10682614.html" target="_blank" rel="noopener">中国经济时报 / 佳能 ↗</a></div>
+                        <div class="data-metric">18.3万–23.6万兆瓦</div>
+                        <div class="data-label">越南2030年装机目标</div>
+                        <div class="data-trend">▲ 发电量目标5600亿–6240亿千瓦时，对比2026年9月约9.38万兆瓦装机——四年内需翻倍以上；2026年夏季峰值5.7537万兆瓦（+6%）。</div>
+                        <div class="source-line"><a class="source" href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加贸易处 / VnEconomy ↗</a></div>
                     </div>
                     <div class="data-card">
-                        <div class="data-metric">6% / 4.3万+</div>
-                        <div class="data-label">CDP A List · 披露规模</div>
-                        <div class="data-trend">▲ 仅 6% 参评企业进入 2026 气候 A List；逾 4.3 万家企业受 540 余家机构（管理资产 &gt;110 万亿美元）邀请披露。</div>
-                        <div class="source-line"><a class="source" href="https://www.zte.com.cn/content/zte-site/www-zte-com-cn/global/about/news/zte-earns-cdps-highest-climate-A-rating-for-fourth-consecutive-year,-ranks-among-global-top-5.html" target="_blank" rel="noopener">中兴 / CDP ↗</a></div>
+                        <div class="data-metric">50%</div>
+                        <div class="data-label">越南屋顶光伏余电上网上限</div>
+                        <div class="data-trend">▲ 第243/2026号法令将上限由20%提高至实际逆变器输出电量的50%；屋顶光伏充电的储能放电也可计入可交易余电。</div>
+                        <div class="source-line"><a class="source" href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power ↗</a></div>
                     </div>
                     <div class="data-card">
-                        <div class="data-metric">1,655.19 越盾/kWh</div>
-                        <div class="data-label">越南煤电电价上限 · 2026</div>
-                        <div class="data-trend">▼ 较 2025 年的 1,705.68 下调——2026 年全套发电电价框架获批准，消除了项目定价瓶颈。</div>
-                        <div class="source-line"><a class="source" href="https://news.qq.com/rain/a/20261208A02RQP00" target="_blank" rel="noopener">腾讯新闻 ↗</a></div>
+                        <div class="data-metric">5项</div>
+                        <div class="data-label">思科全组合能耗指标</div>
+                        <div class="data-trend">▲ 工程可持续发展办公室在全产品组合中标准化五项关键能耗指标——产品碳足迹与能耗声明的数据主干。</div>
+                        <div class="source-line"><a class="source" href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 ↗</a></div>
                     </div>
                     <div class="data-card">
-                        <div class="data-metric">3,209.98 越盾/kWh</div>
-                        <div class="data-label">越南独立储能电价</div>
-                        <div class="data-trend">▲ 首个专门的独立储能发电电价（2987/QĐ-BCT 号决定，11 月 11 日生效）——为 DPPA+储能提供可融资性。</div>
-                        <div class="source-line"><a class="source" href="https://www.energy-box.com/post/vietnam-establishes-first-dedicated-pricing-framework-for-standalone-battery-energy-storage" target="_blank" rel="noopener">Energy Box ↗</a></div>
+                        <div class="data-metric">88%</div>
+                        <div class="data-label">思科设公开减排目标的供应商</div>
+                        <div class="data-trend">▲ FY25按采购额计，88%的元器件、制造与物流供应商设有公开的绝对温室气体减排目标；100%新产品及包装纳入循环设计原则。</div>
+                        <div class="source-line"><a class="source" href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 ↗</a></div>
                     </div>
                     <div class="data-card">
-                        <div class="data-metric">8 GW</div>
-                        <div class="data-label">老挝 → 越南 · 2030 目标</div>
-                        <div class="data-trend">▲ 2030 年跨境电力出口谅解备忘录目标；ADB 研究将评估 2040 年前新线路与所需国内电网升级。</div>
-                        <div class="source-line"><a class="source" href="https://zh.vietnamplus.vn/article-post272266.vnp" target="_blank" rel="noopener">越通社 / ADB ↗</a></div>
+                        <div class="data-metric">45兆瓦时</div>
+                        <div class="data-label">老挝Phonsa-at二期储能</div>
+                        <div class="data-trend">▲ 12月15日起150兆瓦交流侧光伏配45兆瓦时储能；2027年1月15日接入168兆瓦水电；全面投运年发电约2.93亿千瓦时。</div>
+                        <div class="source-line"><a class="source" href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 ↗</a></div>
                     </div>
                     <div class="data-card">
-                        <div class="data-metric">3,200亿美元</div>
-                        <div class="data-label">东盟电网投资 · 2026–40</div>
-                        <div class="data-trend">▲ 需求到 2060 年翻两番所需的输配电投资（AEO9）；APG 互联到 2040 年约 270 亿美元；仅 32% 公用事业开展气候风险评估。</div>
-                        <div class="source-line"><a class="source" href="https://asian-power.com/power-utility/in-focus/asean-needs-320b-in-grid-investment-energy-demand-quadruples" target="_blank" rel="noopener">Asian Power / AEO9 ↗</a></div>
+                        <div class="data-metric">94倍</div>
+                        <div class="data-label">智利马波乔河锰超标</div>
+                        <div class="data-trend">▼ 洛斯布隆塞斯铜矿事故后，马波乔河锰浓度达灌溉上限的94倍；8座水处理设施中6座停运三周。</div>
+                        <div class="source-line"><a class="source" href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 / 生意社 ↗</a></div>
                     </div>
                 </div>
             </div>
@@ -191,17 +192,17 @@
                 <div class="rec-block">
                     <h3>短期（0–3 个月）</h3>
                     <ul>
-                        <li>以 CDP 同业标杆锚定 FY27 供应商水 SOP：在"地理位置风险"维度采用 WRI Aqueduct + WWF 水风险过滤器交叉验证（如京东方、晶澳做法），并以 1.3% 双A稀缺性校准 Module 5.11 中的供应商披露覆盖率阈值。</li>
-                        <li>运用越南新电价测算——独立储能 3,209.98 越盾/千瓦时、煤电上限 1,655.19 越盾/千瓦时——为重点越南 EMS/ODM 厂址建模"屋顶光伏+储能"DPPA 经济性与范围 2 减排。</li>
-                        <li>跟踪 Phonsaad 150 MW 光储 12 月中旬商运与 ADB 老挝—越南 8 GW 研究，作为区域供应商跨境绿电选择的早期指标。</li>
+                        <li>按修订法透明成本分摊规则及第243号法令50%余电上限，重新测算越南重点供应商DPPA经济性；在承诺FY27采购前，明确测试分时电价如何改变屋顶光伏+储能的投资回收。</li>
+                        <li>将思科五项标准化能耗指标及可持续发展数据基础与FY27供应商水/能源SOP的数据字段对齐，使供应商产品碳足迹、能耗与用水证据落入同一套可比报告主干。</li>
+                        <li>把洛斯布隆塞斯事件纳入水风险观察清单：以WRI Aqueduct与WWF水风险过滤器筛查铜及电池材料供应商，并在下一轮供应商水问卷中索取处理设施失效与排放应急预案证据。</li>
                     </ul>
                 </div>
                 <div class="rec-block">
                     <h3>中期（3–12 个月）</h3>
                     <ul>
-                        <li>借鉴同业 SBTi 操作——佳能 2030 年 42%/25%、中兴运营减排 46%、南亚科 PFC 削减 93.6%——为思科战略供应商设定量化的水与碳联合 KPI。</li>
-                        <li>在 FY27 供应商记分卡中引入 CDP 双A/水安全 A 级作为分级标准，将水披露领先的少数企业与滞后的大多数区分开来。</li>
-                        <li>将 AEO9 的 APG 投资路径与 32% 气候风险评估缺口纳入供应商所在地风险筛查，把电网物理韧性作为与水压力并列的连续性因素。</li>
+                        <li>为2027年6月1日法律生效做准备，跟踪工贸部关于DPPA系统成本分摊、储能辅助服务定价与电力企业成本补偿机制的实施法令；在供应商合同续签前向采购团队做专项简报。</li>
+                        <li>评估老挝—柬埔寨"光伏+储能+水电"走廊及中老"证电合一"模式，作为泰国与越南供应商的REC/PPA选项，并在范围二证据规则中写入防重复计算条款。</li>
+                        <li>将《A Better Way》的主张——减少交直流转换、取消分布式UPS、无水运行——转化为客户与供应商联合能效试点，把思科基础设施产品与可量化的供应商能耗、用水结果挂钩。</li>
                     </ul>
                 </div>
             </div>
@@ -210,19 +211,21 @@
             <div class="section">
                 <div class="section-title">方法说明</div>
                 <div class="methodology">
-                    <p><strong>范围与选题：</strong>本期覆盖 2026 年 12 月 7 日–13 日。选题基于五大主题的英文监测（越南电力政策；东南亚绿能/储能/电网；思科可持续发展动态；供应链水风险；净零进展）。Top 3 按 Impact Score（0–10）排序，权重：对思科供应链与 FY27 目标的直接影响（50%）、12 个月内可行动（30%）、新颖性与信源核验质量（20%）。中英文版共享同一份选题与数据点；中文版为翻译与本地化，而非独立选题。</p>
-                    <p><strong>信源核验：</strong>下列全部引用链接已于 2026 年 12 月 14 日逐一核验可访问性。两版 Impact Score 完全一致。注：智能信号中提及的思科×DEScycle 金属回收试验原始日期为 2026 年 4 月 13 日，此处仅作为本周再度传播的上下文，非本周窗口内的新增情报。</p>
+                    <p><strong>范围与选题：</strong>本期覆盖2026年12月14日至20日。选题来自对五大主题（越南电力政策、东南亚绿能/储能/电网、思科可持续发展、供应链水风险、净零进展）的一次性英文情报扫描。Top 3按影响评分（0–10）排序，权重为：对思科供应链及FY27目标的直接影响（50%）、12个月内可操作性（30%）、新颖性与核实质量（20%）。中英文版使用完全相同的选题、影响评分与数据点；中文版为翻译与本地化，非重新选题或重新搜索。</p>
+                    <p><strong>信源核验：</strong>以下所有引用链接均已于2026年12月21日核实可访问（HTTP 200）。影响评分在两个语言版本中保持一致。时点说明：思科《Plan for Possible》博客日期为2026年12月8日，中广核跨境绿电交易报道日期为12月5日，二者仅作为本周进展的背景语境，不计为本周新增情报。Phonsa-at二期日期（12月15日）在本周来源中表述为"计划"，对外引用前请确认实际投运情况。</p>
                     <ul class="source-list">
-                        <li><a class="source" href="https://www.cet.com.cn/cms/show-10682614.html" target="_blank" rel="noopener">中国经济时报 — 佳能获 CDP 2026 双A；244 家企业（1.3%）双维获 A（2026年12月4日）↗</a></li>
-                        <li><a class="source" href="https://finance.sina.com.cn/jjxw/2026-12-09/doc-inkcpaus5642101.shtml" target="_blank" rel="noopener">新浪财经 — 京东方 CDP 双A；WRI Aqueduct 厂区映射、47 项节水项目（2026年12月9日）↗</a></li>
-                        <li><a class="source" href="https://www.zte.com.cn/content/zte-site/www-zte-com-cn/global/about/news/zte-earns-cdps-highest-climate-A-rating-for-fourth-consecutive-year,-ranks-among-global-top-5.html" target="_blank" rel="noopener">中兴通讯 — 连续四年 CDP 气候 A、跻身全球前 5%、运营减排 46%（2026年12月9日）↗</a></li>
-                        <li><a class="source" href="https://www.cet.com.cn/cms/show-10682272.html" target="_blank" rel="noopener">中国经济时报 — 联想 CDP 双A；CEO 水之使命、水风险延伸至上游 ↗</a></li>
-                        <li><a class="source" href="https://news.qq.com/rain/a/20261208A02RQP00" target="_blank" rel="noopener">腾讯新闻 / 青年报 — 越南 2026 煤电电价上限 1,655.19 越盾/千瓦时；全套电价（2026年12月8日）↗</a></li>
-                        <li><a class="source" href="https://www.energy-box.com/post/vietnam-establishes-first-dedicated-pricing-framework-for-standalone-battery-energy-storage" target="_blank" rel="noopener">Energy Box — 越南首个独立储能电价框架，2987/QĐ-BCT 号决定 ↗</a></li>
-                        <li><a class="source" href="https://zh.vietnamplus.vn/article-post272266.vnp" target="_blank" rel="noopener">越通社 — ADB 支持的老挝—越南跨境电力贸易研究，2030 年 8 GW ↗</a></li>
-                        <li><a class="source" href="https://laospost.com/southern-laos-solar-power-project-for-electricity-export-to-cambodia-reaches-eighty-nine-percent-completion" target="_blank" rel="noopener">LaosPost — Phonsaad 150 MW 光储完成 89%，12 月中旬向柬埔寨出口 ↗</a></li>
-                        <li><a class="source" href="https://asian-power.com/power-utility/in-focus/asean-needs-320b-in-grid-investment-energy-demand-quadruples" target="_blank" rel="noopener">Asian Power — 第九版东盟能源展望：3,200 亿美元电网投资、270 亿美元 APG、32% 气候风险评估 ↗</a></li>
-                        <li><a class="source" href="https://www.descycle.com/news/descycle-x-cisco" target="_blank" rel="noopener">DEScycle — 思科试验分布式电子废料金属回收平台（原始日期：2026年4月13日）↗</a></li>
+                        <li><a class="source" href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加拿大贸易处 / VnEconomy — 修订《电力法》：DPPA成本分摊、储能框架、2030年183–236吉瓦（2026年12月15日）↗</a></li>
+                        <li><a class="source" href="https://hcmtimes.com/vietnam-s-amended-electricity-law-sets-utility-cost-compensation-and-direct-power-rules-for-june-2027" target="_blank" rel="noopener">Ho Chi Minh Times — 2027年6月生效的成本补偿与直接购电规则 ↗</a></li>
+                        <li><a class="source" href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power — 越南DPPA与屋顶光伏规则：第57/58/243号法令、50%余电上限 ↗</a></li>
+                        <li><a class="source" href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 — 来自南极半岛的全球行动倡议（2026年12月17日）↗</a></li>
+                        <li><a class="source" href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 / Colin Seward — 更新可持续发展战略《Plan for Possible》（2026年12月8日）↗</a></li>
+                        <li><a class="source" href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 — Phonsa-at 181兆瓦光伏配储能开始向柬埔寨供电 ↗</a></li>
+                        <li><a class="source" href="https://news.goalfore.cn/latest/detail/111325.html" target="_blank" rel="noopener">国复咨询 — Phonsa-at分期计划、22.5/45兆瓦时储能、168兆瓦水电联动 ↗</a></li>
+                        <li><a class="source" href="https://finance.sina.com.cn/wm/2026-12-05/doc-inkcahsu8131901.shtml" target="_blank" rel="noopener">新浪财经 / 中国电力报 — 全国首单"证电合一"跨境绿电交易 ↗</a></li>
+                        <li><a class="source" href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 / 生意社 — 洛斯布隆塞斯铜矿水污染事故（2026年12月17日）↗</a></li>
+                        <li><a class="source" href="https://news.gmw.cn/2026-12/20/content_39162048.htm" target="_blank" rel="noopener">光明日报 — 2027年全国能源工作会议：煤电低于50%、40%绿电 ↗</a></li>
+                        <li><a class="source" href="https://studioxnews.ca/?sx_epaper=21146" target="_blank" rel="noopener">StudioX News — 加拿大第九次国家信息通报与净零行动计划（2026年12月17日）↗</a></li>
+                        <li><a class="source" href="https://iea.org/data-and-statistics/charts/number-of-ndcs-submitted-in-the-ndc-30-round-by-content-2024-2026" target="_blank" rel="noopener">IEA — NDC 3.0 按内容统计，2026年12月18日更新 ↗</a></li>
                     </ul>
                 </div>
             </div>
@@ -233,46 +236,46 @@
             <div class="side-box">
                 <h3>智能信号</h3>
                 <ul>
-                    <li><strong>披露规模：</strong>540 余家投资机构（管理资产逾 110 万亿美元）于 2026 年邀请逾 4.3 万家企业通过 CDP 披露——评级正成为采购与投资决策依据。<a href="https://www.cet.com.cn/cms/show-10682614.html" target="_blank" rel="noopener">中国经济时报 ↗</a></li>
-                    <li><strong>同业减排账本：</strong>中兴运营排放较 2021 年基准下降 46%，目标 2030 年前生产基地光伏覆盖率 100%、客户减排 5,000 万吨。<a href="https://www.zte.com.cn/content/zte-site/www-zte-com-cn/global/about/news/zte-earns-cdps-highest-climate-A-rating-for-fourth-consecutive-year,-ranks-among-global-top-5.html" target="_blank" rel="noopener">中兴通讯 ↗</a></li>
-                    <li><strong>上游水联动：</strong>联想签署联合国"CEO 水之使命"，并将供应商水表现纳入可持续评估——是 Module 5.11 参与的现成模板。<a href="https://www.cet.com.cn/cms/show-10682272.html" target="_blank" rel="noopener">中国经济时报 ↗</a></li>
-                    <li><strong>思科循环性（背景）：</strong>思科正在英国威尔顿试验 DEScycle 的模块化电子废料金属回收平台，目标回收铜/金并实现全溯源——原始公告 2026 年 4 月 13 日，本周再度传播。<a href="https://www.descycle.com/news/descycle-x-cisco" target="_blank" rel="noopener">DEScycle ↗</a></li>
+                    <li><strong>中国电网拐点：</strong>12月18日全国能源工作会议披露，煤电发电量占比历史性降至50%以下，2026年底光伏约13.8亿千瓦、风电7.3亿千瓦——每10度电有4度为绿电。<a href="https://news.gmw.cn/2026-12/20/content_39162048.htm" target="_blank" rel="noopener">光明日报 ↗</a></li>
+                    <li><strong>实体水风险正在发生：</strong>英美资源洛斯布隆塞斯铜矿事故致8座水处理设施中6座停运三周，马波乔河锰超标达灌溉上限94倍——铜与电池材料的供应链连续性案例。<a href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 ↗</a></li>
+                    <li><strong>净零问责：</strong>加拿大12月17日提交第九次国家信息通报及第二次双年度透明度报告，以2005年以来电力部门减排57%为基础，配套2050年前电网容量、电气化占比与能源生产率"三个翻倍"的净零行动计划。<a href="https://studioxnews.ca/?sx_epaper=21146" target="_blank" rel="noopener">StudioX News ↗</a></li>
+                    <li><strong>NDC追踪：</strong>IEA于12月18日更新NDC 3.0内容追踪器，数据截止2026年12月11日；2026版统计因美国1月27日退出而不再计入其NDC。<a href="https://iea.org/data-and-statistics/charts/number-of-ndcs-submitted-in-the-ndc-30-round-by-content-2024-2026" target="_blank" rel="noopener">IEA ↗</a></li>
                 </ul>
             </div>
             <div class="side-box">
                 <h3>前瞻事件日历</h3>
                 <ul>
-                    <li><strong>2026年12月中旬</strong> — 老挝 Phonsaad 150 MW 光伏配储商运，向柬埔寨出口。</li>
-                    <li><strong>2030年</strong> — 老挝→越南 ≥8 GW 出口目标；佳能 SBTi 里程碑（较 2022 年范围 1+2 减 42%、范围 3 减 25%）。</li>
-                    <li><strong>2040年</strong> — 东盟电网互联约 270 亿美元需求；AEO9 最雄心情景新增约 3,416 GW 装机。</li>
+                    <li><strong>2027年1月15日</strong> — Phonsa-at三期：168兆瓦 Nam Pakxong 水电接入光伏+45兆瓦时储能联合调度。</li>
+                    <li><strong>2027年6月1日</strong> — 越南修订《电力法》生效（海上风电勘察条款7月1日）；实施法令仍待出台。</li>
+                    <li><strong>2030年</strong> — 越南第70-NQ/TW号决议目标：装机18.3万–23.6万兆瓦、发电量5600亿–6240亿千瓦时。</li>
                 </ul>
             </div>
             <div class="side-box">
                 <h3>本周覆盖议题</h3>
                 <ul>
-                    <li><span class="tag">信息披露</span> CDP 2026 评级 · 双A 1.3% · 水安全 A 级 · 供应商覆盖率阈值</li>
-                    <li><span class="tag">越南政策</span> 2026 全套电价 · 煤电上限 · 独立储能电价 · DPPA</li>
-                    <li><span class="tag">东南亚能源</span> 老挝—柬埔寨光伏出口 · 8 GW 老越电力 · APG · ADB 研究</li>
-                    <li><span class="tag">水 / 净零</span> WRI Aqueduct + WWF 过滤器 · SBTi 目标 · 气候韧性电网</li>
+                    <li><span class="tag">越南政策</span> 修订《电力法》· DPPA成本分摊 · 储能框架 · 50%余电上限</li>
+                    <li><span class="tag">思科</span> 五项能耗指标 · 故障管理供电 · A Better Way · Plan for Possible</li>
+                    <li><span class="tag">东南亚能源</span> 老挝→柬埔寨光储水电 · 证电合一交易 · 东盟电网</li>
+                    <li><span class="tag">水 / 净零</span> 洛斯布隆塞斯水风险 · 中国40%绿电 · 加拿大NDC · IEA NDC 3.0</li>
                 </ul>
             </div>
             <div class="side-box">
                 <h3>核心信息来源</h3>
                 <ul>
-                    <li><a href="https://www.cet.com.cn/cms/show-10682614.html" target="_blank" rel="noopener">中国经济时报 ↗</a> — CDP 双A 标杆</li>
-                    <li><a href="https://finance.sina.com.cn/jjxw/2026-12-09/doc-inkcpaus5642101.shtml" target="_blank" rel="noopener">新浪财经 ↗</a> — 京东方水风险方法</li>
-                    <li><a href="https://www.zte.com.cn/content/zte-site/www-zte-com-cn/global/about/news/zte-earns-cdps-highest-climate-A-rating-for-fourth-consecutive-year,-ranks-among-global-top-5.html" target="_blank" rel="noopener">中兴通讯 ↗</a> — 气候 A / 减排数据</li>
-                    <li><a href="https://news.qq.com/rain/a/20261208A02RQP00" target="_blank" rel="noopener">腾讯新闻 ↗</a> — 越南煤电电价</li>
-                    <li><a href="https://www.energy-box.com/post/vietnam-establishes-first-dedicated-pricing-framework-for-standalone-battery-energy-storage" target="_blank" rel="noopener">Energy Box ↗</a> — 独立储能电价</li>
-                    <li><a href="https://zh.vietnamplus.vn/article-post272266.vnp" target="_blank" rel="noopener">越通社 ↗</a> — 8 GW 老越研究</li>
-                    <li><a href="https://asian-power.com/power-utility/in-focus/asean-needs-320b-in-grid-investment-energy-demand-quadruples" target="_blank" rel="noopener">Asian Power ↗</a> — AEO9 电网展望</li>
+                    <li><a href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加拿大贸易处 ↗</a> — 修订《电力法》</li>
+                    <li><a href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power ↗</a> — DPPA与屋顶光伏规则</li>
+                    <li><a href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 ↗</a> — 能耗指标与FMP</li>
+                    <li><a href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 ↗</a> — Plan for Possible</li>
+                    <li><a href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 ↗</a> — 老挝光储</li>
+                    <li><a href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 ↗</a> — 智利水污染事件</li>
+                    <li><a href="https://news.gmw.cn/2026-12/20/content_39162048.htm" target="_blank" rel="noopener">光明日报 ↗</a> — 中国能源展望</li>
                 </ul>
             </div>
         </aside>
     </div>
 
     <div class="footer">
-        <p>Cisco 可持续发展情报简报 · 第83期 · Cisco GSC 可持续发展团队每周一发布</p>
+        <p>Cisco 可持续发展情报简报 · 第84期 · Cisco GSC 可持续发展团队每周一发布</p>
         <p style="margin-top:6px;">内部参考 · <a href="mailto:dit2@cisco.com">dit2@cisco.com</a> · <a href="archive/">往期归档</a></p>
     </div>
 </body>
