@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco Sustainability Intelligence Briefing — Issue #85</title>
+    <style>
+        :root {
+            --cisco-blue: #049fd9;
+            --cisco-dark-blue: #0d274d;
+            --cisco-light-blue: #00bceb;
+            --bg-dark: #0a1628;
+            --bg-card: #0f1f38;
+            --bg-card-hover: #14294a;
+            --text-primary: #e8eef5;
+            --text-secondary: #94a8bd;
+            --border: rgba(4, 159, 217, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 1fr 300px; gap: 48px; }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+        /* Header */
+        .header { border-bottom: 3px solid var(--cisco-blue); padding: 40px 24px 24px; max-width: 1200px; margin: 0 auto; }
+        .header-inner { max-width: 1200px; }
+        .kicker { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--cisco-light-blue); font-weight: 700; margin-bottom: 12px; }
+        h1 { font-size: 2.4em; font-weight: 700; color: #ffffff; margin-bottom: 8px; line-height: 1.2; }
+        .issue-meta { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text-secondary); font-size: 0.9em; display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
+        .issue-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .issue-num { background: rgba(0,188,235,0.12); border: 1px solid rgba(0,188,235,0.3); color: var(--cisco-light-blue); padding: 2px 12px; border-radius: 14px; font-weight: 600; }
+        /* Sections */
+        .section { margin-bottom: 44px; }
+        .section-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--cisco-blue); font-weight: 700; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 22px; }
+        h2.item-title { font-size: 1.35em; color: #ffffff; margin-bottom: 6px; line-height: 1.35; }
+        .impact-score { display: inline-flex; align-items: center; gap: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.82em; color: var(--cisco-light-blue); background: rgba(0,188,235,0.1); border: 1px solid rgba(0,188,235,0.25); padding: 4px 12px; border-radius: 14px; margin: 8px 0 14px; font-weight: 600; }
+        .impact-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+        .impact-fill { height: 100%; background: linear-gradient(90deg, var(--cisco-blue), var(--cisco-light-blue)); border-radius: 2px; }
+        p { color: var(--text-primary); margin-bottom: 14px; font-size: 1.02em; }
+        .cisco-relevance { background: rgba(13, 39, 77, 0.6); border-left: 3px solid var(--cisco-blue); padding: 16px 20px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+        .cisco-relevance strong { color: var(--cisco-light-blue); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.85em; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+        .cisco-relevance p { margin: 0; font-size: 0.98em; }
+        a.source { color: var(--cisco-blue); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.88em; font-weight: 500; }
+        a.source:hover { color: var(--cisco-light-blue); text-decoration: underline; }
+        .source-line { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.1); }
+        /* Data points grid */
+        .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        @media (max-width: 900px) { .data-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .data-grid { grid-template-columns: 1fr; } }
+        .data-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; transition: border-color .2s; }
+        .data-card:hover { border-color: var(--cisco-blue); }
+        .data-metric { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 1.7em; font-weight: 700; color: var(--cisco-light-blue); line-height: 1.15; }
+        .data-label { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.78em; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); margin: 6px 0 10px; }
+        .data-trend { font-size: 0.88em; color: var(--text-primary); flex: 1; }
+        .data-card .source-line { font-size: 0.8em; }
+        /* Recommendations */
+        .rec-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 16px; }
+        .rec-block h3 { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--cisco-light-blue); font-size: 0.95em; margin-bottom: 12px; letter-spacing: 0.5px; }
+        .rec-block ul { list-style: none; }
+        .rec-block li { padding-left: 22px; position: relative; margin-bottom: 10px; color: var(--text-primary); font-size: 0.97em; }
+        .rec-block li::before { content: '▸'; position: absolute; left: 4px; color: var(--cisco-blue); }
+        /* Methodology */
+        .methodology { font-size: 0.92em; color: var(--text-secondary); }
+        .methodology ol { margin-left: 22px; margin-bottom: 16px; }
+        .methodology ol li { margin-bottom: 8px; }
+        .source-list { list-style: none; }
+        .source-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        /* Sidebar */
+        .sidebar { position: sticky; top: 40px; align-self: start; }
+        .side-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .side-box h3 { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.8em; letter-spacing: 2px; text-transform: uppercase; color: var(--cisco-light-blue); margin-bottom: 14px; }
+        .side-box ul { list-style: none; }
+        .side-box li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.88em; color: var(--text-secondary); line-height: 1.5; }
+        .side-box li:last-child { border-bottom: none; }
+        .side-box li strong { color: var(--text-primary); }
+        .side-box a { color: var(--cisco-blue); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .side-box a:hover { color: var(--cisco-light-blue); text-decoration: underline; }
+        .tag { display: inline-block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.72em; padding: 2px 8px; border-radius: 10px; background: rgba(4,159,217,0.12); color: var(--cisco-light-blue); margin-right: 6px; margin-bottom: 6px; }
+        /* Footer */
+        .footer { border-top: 1px solid var(--border); max-width: 1200px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.82em; color: var(--text-secondary); text-align: center; }
+        .footer a { color: var(--cisco-blue); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-inner">
+            <div class="kicker">Cisco Sustainability Intelligence Briefing · Weekly</div>
+            <h1>Vietnam Sets Its DPPA/REC Decree Pipeline as ADB Scales Regional Grid Finance and CDP Water-Climate Benchmarks Tighten</h1>
+            <div class="issue-meta">
+                <span class="issue-num">Issue #85</span>
+                <span>Coverage: December 21 – 27, 2026</span>
+                <span>Published: December 28, 2026</span>
+                <span>Cisco GSC Sustainability Team · Internal Use</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <main>
+            <!-- Executive Summary -->
+            <div class="section">
+                <div class="section-title">Executive Summary</div>
+                <p>Year-end policy machinery moved from statute to implementation this week. On December 26, Vietnam published Decision 2588/QĐ-TTg, the formal implementation plan for the amended Electricity Law (Law 44/2026/QH16, effective June 1, 2027). It assigns the Ministry of Industry and Trade a concrete decree pipeline explicitly naming direct power purchase agreements (DPPA), renewable energy certificates (REC), electricity trading, renewable energy, demand-side management and electricity service pricing — the rules that will govern corporate green-power procurement in Vietnam through 2030. The urgency is visible in the grid itself: EVN's December 24 operating report shows coal at 57.4% of generation and purchases (584.9 million kWh of 1,019.8 million kWh), with wind plus solar at roughly 14.8%, while Vingroup's ~550 MW direct-purchase proposal for the Nhơn Trạch 3&amp;4 LNG plant signals that large industrial loads are seeking firm dedicated-line deals ahead of the new rules. On the regional side, the Asian Development Bank approved US$4.5 million in technical assistance on December 23 under its US$50 billion Pan-Asia Power Grid Initiative, explicitly funding harmonization of grid codes, transmission charges and RE certificates alongside project preparation.</p>
+                <p>The third signal is a supplier-disclosure tightening that lands directly on Cisco's FY27 agenda. Between December 21 and 24, WuXi Biologics (CDP Climate+Water Double A; water intensity −32% versus 2019), Konica Minolta (tenth Climate A List, using Virtual PPAs) and ZTE (fourth Climate A List; 158 suppliers audited, 152 carbon inventories covering 50.82% of procurement spend) published 2026 results against a field in which only 244 companies — 1.3% of those rated — earned Double A. In parallel, China's MIIT opened public comment on its first national list of 104 zero-carbon factories and 8 zero-carbon computing facilities. Taken together, the week says that green-power access, regional certificate recognition and auditable supplier water/carbon data are becoming one integrated procurement problem rather than three separate workstreams.</p>
+            </div>
+
+            <!-- Top 3 -->
+            <div class="section">
+                <div class="section-title">Top 3 Actionable Intelligence Items</div>
+
+                <h2 class="item-title">1. Vietnam's Decision 2588/QĐ-TTg Turns the Amended Electricity Law Into a DPPA, REC and Tariff Decree Pipeline</h2>
+                <div class="impact-score">Impact Score: 9.4 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:94%"></div></div>
+                <p>On December 26, 2026 (16:17 Vietnam time), Deputy Prime Minister Phạm Gia Túc signed Decision No. 2588/QĐ-TTg promulgating the implementation plan for Law No. 44/2026/QH16 — the Electricity Law amendment passed November 21, 2026, whose general provisions take effect June 1, 2027 (Article 1.13 and Article 35(b) on July 1, 2027). The plan sets five simultaneous workstreams: legal dissemination and training; drafting, submission and promulgation of implementing documents; consolidation and codification of existing regulations; intake and resolution of implementation obstacles; and monitoring, inspection and evaluation. MOIT leads dissemination and codification. The decree pipeline is organized in three bundles: (i) electricity operating licenses, electricity trading/buying and selling, demand-side management and emergency generation mobilization; (ii) planning, investment, renewable energy, renewable energy certificates (REC), direct electricity trading (DPPA), electricity service pricing and power-industry development; and (iii) revised infrastructure protection and electrical-safety rules. Notably, the published plan does not include separate storage or nuclear implementing decrees. Two in-window market signals show why the pipeline matters: EVN reported 1,019.8 million kWh of generation and purchases on December 24 with coal at 584.9 million kWh (57.4%), a 52,500 MW evening peak at 17:55, and wind plus solar near 14.8%; and PV Power disclosed that Vingroup has proposed directly buying ~550 MW from the 1,600 MW Nhơn Trạch 3&amp;4 LNG complex (about US$1.4 billion; &gt;9 billion kWh/year at stable output), equal to over 34% of design capacity — a request, not yet an approved deal, enabled by a September 2026 Ho Chi Minh City resolution allowing dedicated-line DPPA for LNG plants.</p>
+                <div class="cisco-relevance">
+                    <strong>Cisco Relevance</strong>
+                    <p>For Cisco's Vietnam manufacturing sites and tiered supplier base, Decision 2588 converts a 2027 statute into a dated 2027 rulemaking calendar for DPPA, REC and electricity service pricing — the exact instruments needed to substantiate customer Scope 2 and export-carbon claims. With coal still supplying 57.4% of daily power, rooftop solar plus BESS and dedicated-line direct procurement remain the highest-leverage levers for suppliers; Cisco should engage MOIT's draft decrees before suppliers lock in 2027–2030 energy contracts, and require REC/DPPA evidence that will survive the forthcoming certificate rules.</p>
+                </div>
+                <div class="source-line"><a class="source" href="https://baochinhphu.vn/ke-hoach-trien-khai-thi-hanh-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-dien-luc-102261226153116179.htm" target="_blank" rel="noopener">Vietnam Government e-Newspaper ↗</a> &nbsp;·&nbsp; <a class="source" href="https://news.ohesg.com/2026/12/27/vietnam-amended-electricity-law-implementation-plan/" target="_blank" rel="noopener">Outbound ESG News ↗</a> &nbsp;·&nbsp; <a class="source" href="https://news.ohesg.com/2026/12/25/vietnam-evn-grid-coal-share-dec2026" target="_blank" rel="noopener">Outbound ESG News / EVN ↗</a> &nbsp;·&nbsp; <a class="source" href="https://yuenan.com/news-523196" target="_blank" rel="noopener">Yuenan.com / PV Power ↗</a></div>
+
+                <h2 class="item-title" style="margin-top:36px;">2. CDP 2026 Climate+Water Ratings Cascade Across Asian Suppliers as China Publishes Its First National Zero-Carbon Factory and Computing Facility List</h2>
+                <div class="impact-score">Impact Score: 9.0 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:90%"></div></div>
+                <p>Four days of in-window corporate disclosures show climate and water performance hardening into a buyer qualification threshold. On December 21, WuXi Biologics announced a repeat CDP 2026 Double A (Climate Change and Water Security) — its fourth consecutive year on the water A List — reporting water intensity down 32% versus 2019 (beating a &gt;30% target), Scope 1+2 greenhouse-gas intensity down 30% versus 2020, 14% renewable electricity and 100% renewable electricity at its Ireland facility, with SBTi-validated near-term, long-term and net-zero targets. On December 22, Konica Minolta marked its tenth Climate A List appearance, naming Virtual PPAs as its primary renewable-power route alongside remanufactured multifunction printers and hyperspectral plastic recycling. On December 24, ZTE reported a fourth consecutive Climate A List (top 5% globally), 46% lower operational emissions versus its 2021 base year (−14.3% CAGR), 39.22 million kWh of on-site solar (5.52% of campus electricity), 33,700 green certificates (10% renewable electricity), and a supplier program covering 158 supplier audits, 152 carbon inventories representing 50.82% of procurement spend, and 83 suppliers disclosing to CDP. The benchmark is unforgiving: in 2026 only 244 companies (1.3% of those scored) achieved CDP Double A and 6% earned at least one A. Simultaneously, MIIT's December 21–27 public comment covers China's first national list of 104 zero-carbon factories and 8 zero-carbon computing facilities — a construction list (not a final certification) with a build-out deadline no later than 2030, annual progress reporting and "accept a mature batch as it is ready" verification; Schneider Electric's Beijing sustainable lighthouse factory, cited in the same coverage, posted 65% lower direct emissions, 36% better energy efficiency and a 57.7% reduction in supplier carbon intensity.</p>
+                <div class="cisco-relevance">
+                    <strong>Cisco Relevance</strong>
+                    <p>These are direct peer benchmarks for Cisco's FY27 supplier water SOP, CDP Module 9 water accounting and WRI Aqueduct / WWF Water Risk Filter screening, and for the supplier Scope 3 program where 88% of component, manufacturing and logistics suppliers by spend already hold public absolute GHG goals. ZTE's 50.82% spend-based supplier carbon-inventory coverage and WuXi Biologics' −32% water intensity are concrete targets to calibrate Cisco's own supplier evidence thresholds; the 8 zero-carbon computing facilities and Virtual PPA precedent also inform how Cisco validates green power for APAC data-center and manufacturing partners.</p>
+                </div>
+                <div class="source-line"><a class="source" href="https://www.zeneng-environmental.com/2026/12/22/esg%e6%97%a5%e6%8a%a5-%c2%b7-12%e6%9c%8822%e6%97%a5" target="_blank" rel="noopener">Zeneng Environmental / PR Newswire ↗</a> &nbsp;·&nbsp; <a class="source" href="https://www.konicaminolta.com.cn/aboutus/news/2026/2026-12-22/753.html" target="_blank" rel="noopener">Konica Minolta ↗</a> &nbsp;·&nbsp; <a class="source" href="https://www.sznews.com/news/content/mb/2026-12/24/content_32240775.htm" target="_blank" rel="noopener">Shenzhen News / ZTE ↗</a> &nbsp;·&nbsp; <a class="source" href="https://news.qq.com/rain/a/20261225A0CJQJ00" target="_blank" rel="noopener">Tencent News / Zero-Carbon Research ↗</a> &nbsp;·&nbsp; <a class="source" href="https://m.chinadevelopment.com.cn/?s=index/article/id/2031705/url" target="_blank" rel="noopener">China Development ↗</a></div>
+
+                <h2 class="item-title" style="margin-top:36px;">3. ADB Approves US$4.5M for the ASEAN Power Grid Under Its US$50B Pan-Asia Power Grid Initiative, With REC and Grid-Code Harmonization Built In</h2>
+                <div class="impact-score">Impact Score: 8.8 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:88%"></div></div>
+                <p>Approved on December 23, 2026 and effective immediately, the ADB technical assistance (TA) is the second of four subprojects under a US$10 million regional TA cluster approved November 17 (US$5 million from the Clean Energy Fund and US$5 million from the Technical Assistance Special Fund). Of the US$4.5 million, roughly US$3.5 million (78%) will identify and prepare priority cross-border clean-energy and interconnection projects — feasibility studies, marine and subsea transmission route surveys, technical and environmental assessments, commercial structuring and procurement planning, subject to at least 50% cost recovery — while US$1 million in grant funding will strengthen cross-border electricity trade policy and regulatory frameworks. The TA explicitly supports harmonization of technical standards, grid codes, electricity-market arrangements, transmission charges and renewable energy certificates across participating economies, and aims to move at least two priority interconnections to investment readiness. Indicative allocations favor Malaysia (US$2.2 million) and Vietnam (US$1.7 million), followed by Indonesia (US$200,000), the Philippines and Thailand (US$100,000 each), Cambodia and Laos (US$75,000 each) and Timor-Leste (US$50,000); the TA closes December 31, 2030, with country activities starting upon government consent and fund release upon cost-recovery agreements. It sits inside ADB's Pan-Asia Power Grid Initiative (PAGI), which seeks to mobilize US$50 billion by 2035, integrate about 20 GW of renewable energy across borders, connect roughly 22,000 circuit-kilometers of transmission lines and improve energy access for up to 200 million people; ADB has already committed US$10 billion to the ASEAN Power Grid, targeted for integration by 2045.</p>
+                <div class="cisco-relevance">
+                    <strong>Cisco Relevance</strong>
+                    <p>Harmonized grid codes, transmission charges and RE certificates are the quiet precondition for bankable, auditable green-power claims across Cisco's ASEAN supplier and data-center footprint — particularly Malaysia and Vietnam, which together receive 87% of the TA allocation. Subsea and cross-border project preparation expands the future menu of firm, 24/7 carbon-free energy options for high-load sites in Singapore and southern Vietnam, while the regulatory workstream reduces the double-counting and boundary risks that currently complicate multi-country Scope 2 reporting.</p>
+                </div>
+                <div class="source-line"><a class="source" href="https://finance.eastmoney.com/a/202612253964649252.html" target="_blank" rel="noopener">Eastmoney Finance / Manila Bulletin ↗</a> &nbsp;·&nbsp; <a class="source" href="https://www.eeo.com.cn/2026/1226/1140624.shtml" target="_blank" rel="noopener">Economic Observer / Manila Bulletin ↗</a></div>
+            </div>
+
+            <!-- Key Data Points -->
+            <div class="section">
+                <div class="section-title">Key Data Points</div>
+                <div class="data-grid">
+                    <div class="data-card">
+                        <div class="data-metric">57.4%</div>
+                        <div class="data-label">Vietnam Grid Coal Share · Dec 24, 2026</div>
+                        <div class="data-trend">▼ 584.9M kWh of 1,019.8M kWh generated/purchased; peak 52,500 MW at 17:55; wind + solar ~14.8% — high Scope 2 factor persists.</div>
+                        <div class="source-line"><a class="source" href="https://news.ohesg.com/2026/12/25/vietnam-evn-grid-coal-share-dec2026" target="_blank" rel="noopener">Outbound ESG News / EVN ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">550 MW / 34%</div>
+                        <div class="data-label">Vingroup Direct-Purchase Proposal · Vietnam</div>
+                        <div class="data-trend">▲ ~550 MW sought from the 1,600 MW, ~US$1.4B Nhơn Trạch 3&amp;4 LNG complex (&gt;9B kWh/yr stable); proposal not yet approved.</div>
+                        <div class="source-line"><a class="source" href="https://yuenan.com/news-523196" target="_blank" rel="noopener">Yuenan.com / PV Power ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">US$50B / 20 GW</div>
+                        <div class="data-label">ADB Pan-Asia Power Grid Initiative · 2035</div>
+                        <div class="data-trend">▲ ~22,000 ckm of lines, up to 200M people; US$4.5M TA approved Dec 23 (US$3.5M project prep, US$1M regulatory harmonization).</div>
+                        <div class="source-line"><a class="source" href="https://finance.eastmoney.com/a/202612253964649252.html" target="_blank" rel="noopener">Eastmoney / Manila Bulletin ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">1.3% / 244</div>
+                        <div class="data-label">CDP 2026 Climate + Water Double A</div>
+                        <div class="data-trend">▲ Only 244 of scored companies earned Double A; 6% achieved at least one A — scarcity sharpening buyer and investor benchmarks.</div>
+                        <div class="source-line"><a class="source" href="https://www.zeneng-environmental.com/2026/12/22/esg%e6%97%a5%e6%8a%a5-%c2%b7-12%e6%9c%8822%e6%97%a5" target="_blank" rel="noopener">Zeneng Environmental ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">−32% / −30%</div>
+                        <div class="data-label">WuXi Biologics Water &amp; GHG Intensity</div>
+                        <div class="data-trend">▲ Water intensity vs 2019 (target &gt;30%) and Scope 1+2 intensity vs 2020; 14% renewable electricity; CDP Double A announced Dec 21.</div>
+                        <div class="source-line"><a class="source" href="https://www.zeneng-environmental.com/2026/12/22/esg%e6%97%a5%e6%8a%a5-%c2%b7-12%e6%9c%8822%e6%97%a5" target="_blank" rel="noopener">Zeneng Environmental / PR Newswire ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">104 + 8</div>
+                        <div class="data-label">China National Zero-Carbon Build List</div>
+                        <div class="data-trend">▲ First batch of 104 zero-carbon factories + 8 zero-carbon computing facilities in public comment Dec 21–27; build-out due by 2030.</div>
+                        <div class="source-line"><a class="source" href="https://news.qq.com/rain/a/20261225A0CJQJ00" target="_blank" rel="noopener">Tencent News / Zero-Carbon Research ↗</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategic Recommendations -->
+            <div class="section">
+                <div class="section-title">Strategic Recommendations</div>
+                <div class="rec-block">
+                    <h3>Short-Term (0–3 Months)</h3>
+                    <ul>
+                        <li>Open a formal watch on MOIT's Decision 2588 decree drafts — specifically DPPA, REC and electricity service pricing — and model Vietnam supplier Scope 2 cost and evidence requirements against the current 57.4% coal-heavy grid before FY27 contract renewals.</li>
+                        <li>Benchmark Cisco's FY27 supplier water SOP and CDP Module 9 evidence thresholds against WuXi Biologics' −32% water intensity and ZTE's 50.82% spend-based supplier carbon-inventory coverage; add explicit WRI Aqueduct stress screening for high-withdrawal tier-1 sites.</li>
+                        <li>Require REC/DPPA documentation from Vietnam and Malaysia suppliers to be double-counting-proof and aligned with the forthcoming harmonized regional certificate rules noted in ADB's PAGI TA.</li>
+                    </ul>
+                </div>
+                <div class="rec-block">
+                    <h3>Mid-Term (3–12 Months)</h3>
+                    <ul>
+                        <li>Prepare an implementation brief for the sourcing and energy teams ahead of Law 44/2026/QH16's June 1, 2027 effective date, sequencing supplier rooftop-PV/BESS investments and dedicated-line DPPA negotiations to the expected decree release window in H1 2027.</li>
+                        <li>Track the ADB PAGI TA's two investment-ready interconnection shortlist and grid-code/REC harmonization outputs as inputs to Cisco's ASEAN 24/7 carbon-free energy sourcing map, prioritizing Malaysia and Vietnam corridors.</li>
+                        <li>Use China's first national zero-carbon factory / zero-carbon computing facility list and the Virtual PPA precedent to shape supplier awards and joint customer pilots, requiring annual, verifiable energy, carbon and water data rather than one-off certifications.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Methodology -->
+            <div class="section">
+                <div class="section-title">Methodology Notes</div>
+                <div class="methodology">
+                    <p><strong>Scope &amp; selection:</strong> This issue covers December 21–27, 2026. Topics were selected from a single English-language monitoring sweep across five themes (Vietnam DPPA/electricity policy; SEA green energy, storage and grid interconnection; Cisco sustainability and ESG; supply-chain water risk and stewardship; carbon neutrality and net-zero progress). Top 3 items were ranked by Impact Score (0–10), weighting: direct impact on Cisco supply chain and FY27 targets (50%), actionable within 12 months (30%), novelty/verification quality (20%). Both the English and Chinese editions share exactly the same selected topics, Impact Scores and data points; the Chinese edition is a translation/localization, not a separate selection or a fresh search.</p>
+                    <p><strong>Source verification:</strong> All cited URLs below were checked for accessibility on December 28, 2026 (HTTP 200). Impact Scores are identical across both language editions. Attribution and timing caveats: the ADB PAGI TA was originally reported by the <em>Manila Bulletin</em> (December 24); accessible reproductions on Eastmoney Finance and Economic Observer are cited instead of the anti-bot-blocked original. Decision 2588/QĐ-TTg is sourced to Vietnam's official Government e-Newspaper (Vietnamese) with an English-language in-window summary from Outbound ESG News. Vingroup's ~550 MW request is a proposal only — no approval or signed arrangement has been reported. The Laos–Vietnam Attapeu 3,280 MW solar + 1,640 MW/6,560 MWh BESS feasibility MOU (December 18) is flagged as pre-window context in Quick Signals. No Cisco-specific sustainability announcement appeared in the coverage window; Cisco relevance is derived from the selected policy and supplier-benchmark developments.</p>
+                    <ul class="source-list">
+                        <li><a class="source" href="https://baochinhphu.vn/ke-hoach-trien-khai-thi-hanh-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-dien-luc-102261226153116179.htm" target="_blank" rel="noopener">Vietnam Government e-Newspaper — Decision 2588/QĐ-TTg implementation plan for Law 44/2026/QH16 (Dec 26, 2026) ↗</a></li>
+                        <li><a class="source" href="https://news.ohesg.com/2026/12/27/vietnam-amended-electricity-law-implementation-plan/" target="_blank" rel="noopener">Outbound ESG News — Vietnam amended Electricity Law implementation plan: DPPA, REC and pricing decrees (Dec 27, 2026) ↗</a></li>
+                        <li><a class="source" href="https://news.ohesg.com/2026/12/25/vietnam-evn-grid-coal-share-dec2026" target="_blank" rel="noopener">Outbound ESG News / EVN — Dec 24 grid operation: coal 57.4%, peak 52,500 MW (Dec 25, 2026) ↗</a></li>
+                        <li><a class="source" href="https://yuenan.com/news-523196" target="_blank" rel="noopener">Yuenan.com / PV Power — Vingroup proposes direct purchase of ~550 MW from Nhơn Trạch 3&amp;4 LNG (Dec 22, 2026) ↗</a></li>
+                        <li><a class="source" href="https://finance.eastmoney.com/a/202612253964649252.html" target="_blank" rel="noopener">Eastmoney Finance / Manila Bulletin — ADB approves US$4.5M for ASEAN Power Grid under US$50B PAGI (Dec 25, 2026) ↗</a></li>
+                        <li><a class="source" href="https://www.eeo.com.cn/2026/1226/1140624.shtml" target="_blank" rel="noopener">Economic Observer / Manila Bulletin — ADB US$4.5M technical assistance country allocations (Dec 26, 2026) ↗</a></li>
+                        <li><a class="source" href="https://www.zeneng-environmental.com/2026/12/22/esg%e6%97%a5%e6%8a%a5-%c2%b7-12%e6%9c%8822%e6%97%a5" target="_blank" rel="noopener">Zeneng Environmental ESG Daily — WuXi Biologics CDP Double A, 1.3%/244, −32% water intensity, −30% GHG intensity (Dec 22, 2026) ↗</a></li>
+                        <li><a class="source" href="https://www.konicaminolta.com.cn/aboutus/news/2026/2026-12-22/753.html" target="_blank" rel="noopener">Konica Minolta — 10th CDP Climate A List, Virtual PPA route (Dec 22, 2026) ↗</a></li>
+                        <li><a class="source" href="https://www.sznews.com/news/content/mb/2026-12/24/content_32240775.htm" target="_blank" rel="noopener">Shenzhen News — ZTE 4th CDP Climate A List, 46% operational cut, 158 supplier audits, 50.82% spend coverage (Dec 24, 2026) ↗</a></li>
+                        <li><a class="source" href="https://news.qq.com/rain/a/20261225A0CJQJ00" target="_blank" rel="noopener">Tencent News / Zero-Carbon Research — 9 CCER methodologies, 104 zero-carbon factories + 8 computing facilities, Nov GEC index 226.7 (Dec 25, 2026) ↗</a></li>
+                        <li><a class="source" href="https://m.chinadevelopment.com.cn/?s=index/article/id/2031705/url" target="_blank" rel="noopener">China Development — Zero-carbon factory construction, Schneider Beijing lighthouse metrics ↗</a></li>
+                        <li><a class="source" href="https://www.esg-training.com.cn/view/9829385.html" target="_blank" rel="noopener">ESG-Training — CDP vs EcoVadis, CDP 2027 cycle brought forward by ~7 weeks ↗</a></li>
+                        <li><a class="source" href="https://cn.asiadaily.org/news/23644" target="_blank" rel="noopener">Asia Daily — Laos–Vietnam Attapeu 3,280 MW solar + 1,640 MW/6,560 MWh BESS feasibility MOU (Dec 18, 2026; context) ↗</a></li>
+                        <li><a class="source" href="https://news.ohesg.com/topics/power-utilities" target="_blank" rel="noopener">Outbound ESG News — Power &amp; Utilities topic feed: EU Q3 renewables 50.7%, Amazon 1,872 MW nuclear PPA ↗</a></li>
+                        <li><a class="source" href="https://finance.sina.com.cn/esg/2026-12-23/doc-inkfcifh0818743.shtml" target="_blank" rel="noopener">Sina Finance ESG — Former ADB climate chief on post-COP31 corporate energy strategy (Dec 23, 2026) ↗</a></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="side-box">
+                <h3>Quick Signals</h3>
+                <ul>
+                    <li><strong>China's carbon-market plumbing expands:</strong> Nine new CCER methodologies landed December 16–21 (green fuels, mine electrification, waste plastics/food waste); November's green-certificate price index hit 226.7 (+21.8% MoM, +76.5% YoY). <a href="https://news.qq.com/rain/a/20261225A0CJQJ00" target="_blank" rel="noopener">Tencent News ↗</a></li>
+                    <li><strong>CDP 2027 clock moves earlier:</strong> Questionnaires launch week of Feb 8, invitations Feb 22, response window opens Apr 28 and the scoring deadline shifts ~7 weeks earlier to the week of Jul 26. <a href="https://www.esg-training.com.cn/view/9829385.html" target="_blank" rel="noopener">ESG-Training ↗</a></li>
+                    <li><strong>Pre-window context, Laos–Vietnam:</strong> A December 18 MOU authorizes a feasibility study for 3,280 MW solar + 1,640 MW/6,560 MWh (4-hour) BESS in Attapeu, against a ≥8 GW Laos→Vietnam export goal for 2030; no investment decision yet. <a href="https://cn.asiadaily.org/news/23644" target="_blank" rel="noopener">Asia Daily ↗</a></li>
+                    <li><strong>AI power procurement:</strong> Amazon signed a 20-year, 1,872 MW zero-carbon nuclear PPA with Vistra and is evaluating a 960 MW SMR with X-energy (Dec 21); EU Q3 renewables reached 50.7% of net generation (Eurostat, Dec 23). <a href="https://news.ohesg.com/topics/power-utilities" target="_blank" rel="noopener">Outbound ESG News ↗</a></li>
+                </ul>
+            </div>
+            <div class="side-box">
+                <h3>Upcoming Events</h3>
+                <ul>
+                    <li><strong>January 20, 2027</strong> — Public comment closes on China's Electricity Law revision draft (11 chapters, 125 articles; green certificates and prosumer status).</li>
+                    <li><strong>February 8 – July 26, 2027</strong> — CDP 2027 disclosure cycle: questionnaire launch → Apr 28 response opening → scoring deadline ~7 weeks earlier than 2026.</li>
+                    <li><strong>June 1, 2027</strong> — Vietnam's amended Electricity Law (44/2026/QH16) takes effect; July 1 for Art. 1.13 &amp; 35(b); Decision 2588 decree drafts due before then.</li>
+                    <li><strong>2030 / 2035 / Dec 31, 2030</strong> — China zero-carbon factory build-out due by 2030 · ADB PAGI US$50B target by 2035 · PAGI TA cluster closes Dec 31, 2030.</li>
+                </ul>
+            </div>
+            <div class="side-box">
+                <h3>Topics Covered</h3>
+                <ul>
+                    <li><span class="tag">Vietnam Policy</span> Decision 2588/QĐ-TTg · DPPA &amp; REC decrees · 57.4% coal grid · Vingroup 550 MW</li>
+                    <li><span class="tag">SEA Grid</span> ADB PAGI US$50B · US$4.5M TA · grid codes &amp; RE certificates · Attapeu BESS study</li>
+                    <li><span class="tag">Water / CDP</span> Double A 1.3%/244 · WuXi Biologics −32% water intensity · CDP 2027 cycle</li>
+                    <li><span class="tag">Net Zero</span> ZTE 46% cut &amp; 158 supplier audits · Konica Minolta Virtual PPA · 104+8 China zero-carbon list</li>
+                </ul>
+            </div>
+            <div class="side-box">
+                <h3>Core Sources</h3>
+                <ul>
+                    <li><a href="https://baochinhphu.vn/ke-hoach-trien-khai-thi-hanh-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-dien-luc-102261226153116179.htm" target="_blank" rel="noopener">Vietnam Government e-Newspaper ↗</a> — Decision 2588/QĐ-TTg</li>
+                    <li><a href="https://news.ohesg.com/2026/12/27/vietnam-amended-electricity-law-implementation-plan/" target="_blank" rel="noopener">Outbound ESG News ↗</a> — DPPA/REC decree pipeline</li>
+                    <li><a href="https://news.ohesg.com/2026/12/25/vietnam-evn-grid-coal-share-dec2026" target="_blank" rel="noopener">Outbound ESG News / EVN ↗</a> — 57.4% coal share</li>
+                    <li><a href="https://yuenan.com/news-523196" target="_blank" rel="noopener">Yuenan.com ↗</a> — Vingroup 550 MW proposal</li>
+                    <li><a href="https://finance.eastmoney.com/a/202612253964649252.html" target="_blank" rel="noopener">Eastmoney / Manila Bulletin ↗</a> — ADB PAGI TA</li>
+                    <li><a href="https://www.zeneng-environmental.com/2026/12/22/esg%e6%97%a5%e6%8a%a5-%c2%b7-12%e6%9c%8822%e6%97%a5" target="_blank" rel="noopener">Zeneng Environmental ↗</a> — CDP Double A &amp; water</li>
+                    <li><a href="https://www.sznews.com/news/content/mb/2026-12/24/content_32240775.htm" target="_blank" rel="noopener">Shenzhen News ↗</a> — ZTE CDP &amp; suppliers</li>
+                    <li><a href="https://news.qq.com/rain/a/20261225A0CJQJ00" target="_blank" rel="noopener">Tencent News ↗</a> — 104+8 zero-carbon list</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <div class="footer">
+        <p>Cisco Sustainability Intelligence Briefing · Issue #85 · Published every Monday by Cisco GSC Sustainability Team</p>
+        <p style="margin-top:6px;">Internal use only · <a href="mailto:dit2@cisco.com">dit2@cisco.com</a> · <a href="archive/">Archive</a></p>
+    </div>
+</body>
+</html>

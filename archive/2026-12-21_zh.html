@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco 可持续发展情报简报 — 第84期</title>
+    <style>
+        :root {
+            --cisco-blue: #049fd9;
+            --cisco-dark-blue: #0d274d;
+            --cisco-light-blue: #00bceb;
+            --bg-dark: #0a1628;
+            --bg-card: #0f1f38;
+            --bg-card-hover: #14294a;
+            --text-primary: #e8eef5;
+            --text-secondary: #94a8bd;
+            --border: rgba(4, 159, 217, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.75;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 1fr 300px; gap: 48px; }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+        /* Header */
+        .header { border-bottom: 3px solid var(--cisco-blue); padding: 40px 24px 24px; max-width: 1200px; margin: 0 auto; }
+        .header-inner { max-width: 1200px; }
+        .kicker { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--cisco-light-blue); font-weight: 700; margin-bottom: 12px; }
+        h1 { font-size: 2.2em; font-weight: 700; color: #ffffff; margin-bottom: 8px; line-height: 1.3; }
+        .issue-meta { color: var(--text-secondary); font-size: 0.9em; display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
+        .issue-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .issue-num { background: rgba(0,188,235,0.12); border: 1px solid rgba(0,188,235,0.3); color: var(--cisco-light-blue); padding: 2px 12px; border-radius: 14px; font-weight: 600; }
+        /* Sections */
+        .section { margin-bottom: 44px; }
+        .section-title { font-size: 14px; letter-spacing: 2.5px; color: var(--cisco-blue); font-weight: 700; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 22px; }
+        h2.item-title { font-size: 1.3em; color: #ffffff; margin-bottom: 6px; line-height: 1.45; font-weight: 700; }
+        .impact-score { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85em; color: var(--cisco-light-blue); background: rgba(0,188,235,0.1); border: 1px solid rgba(0,188,235,0.25); padding: 4px 12px; border-radius: 14px; margin: 8px 0 14px; font-weight: 600; }
+        .impact-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+        .impact-fill { height: 100%; background: linear-gradient(90deg, var(--cisco-blue), var(--cisco-light-blue)); border-radius: 2px; }
+        p { color: var(--text-primary); margin-bottom: 14px; font-size: 1.0em; }
+        .cisco-relevance { background: rgba(13, 39, 77, 0.6); border-left: 3px solid var(--cisco-blue); padding: 16px 20px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+        .cisco-relevance strong { color: var(--cisco-light-blue); font-size: 0.88em; letter-spacing: 1px; display: block; margin-bottom: 6px; }
+        .cisco-relevance p { margin: 0; font-size: 0.96em; }
+        a.source { color: var(--cisco-blue); text-decoration: none; font-size: 0.88em; font-weight: 500; }
+        a.source:hover { color: var(--cisco-light-blue); text-decoration: underline; }
+        .source-line { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.1); }
+        /* Data points grid */
+        .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        @media (max-width: 900px) { .data-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .data-grid { grid-template-columns: 1fr; } }
+        .data-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; transition: border-color .2s; }
+        .data-card:hover { border-color: var(--cisco-blue); }
+        .data-metric { font-size: 1.6em; font-weight: 700; color: var(--cisco-light-blue); line-height: 1.2; }
+        .data-label { font-size: 0.78em; letter-spacing: 1px; color: var(--text-secondary); margin: 6px 0 10px; }
+        .data-trend { font-size: 0.88em; color: var(--text-primary); flex: 1; }
+        .data-card .source-line { font-size: 0.8em; }
+        /* Recommendations */
+        .rec-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 16px; }
+        .rec-block h3 { color: var(--cisco-light-blue); font-size: 0.98em; margin-bottom: 12px; letter-spacing: 0.5px; font-weight: 700; }
+        .rec-block ul { list-style: none; }
+        .rec-block li { padding-left: 22px; position: relative; margin-bottom: 10px; color: var(--text-primary); font-size: 0.95em; }
+        .rec-block li::before { content: '▸'; position: absolute; left: 4px; color: var(--cisco-blue); }
+        /* Methodology */
+        .methodology { font-size: 0.92em; color: var(--text-secondary); }
+        .methodology ol { margin-left: 22px; margin-bottom: 16px; }
+        .methodology ol li { margin-bottom: 8px; }
+        .source-list { list-style: none; }
+        .source-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        /* Sidebar */
+        .sidebar { position: sticky; top: 40px; align-self: start; }
+        .side-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .side-box h3 { font-size: 0.85em; letter-spacing: 2px; color: var(--cisco-light-blue); margin-bottom: 14px; font-weight: 700; }
+        .side-box ul { list-style: none; }
+        .side-box li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.87em; color: var(--text-secondary); line-height: 1.6; }
+        .side-box li:last-child { border-bottom: none; }
+        .side-box li strong { color: var(--text-primary); }
+        .side-box a { color: var(--cisco-blue); text-decoration: none; }
+        .side-box a:hover { color: var(--cisco-light-blue); text-decoration: underline; }
+        .tag { display: inline-block; font-size: 0.72em; padding: 2px 8px; border-radius: 10px; background: rgba(4,159,217,0.12); color: var(--cisco-light-blue); margin-right: 6px; margin-bottom: 6px; }
+        /* Footer */
+        .footer { border-top: 1px solid var(--border); max-width: 1200px; margin: 0 auto; padding: 24px; font-size: 0.82em; color: var(--text-secondary); text-align: center; }
+        .footer a { color: var(--cisco-blue); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-inner">
+            <div class="kicker">Cisco 可持续发展情报简报 · 每周一更新</div>
+            <h1>越南改写直购电规则，思科把能耗指标置于可持续战略核心</h1>
+            <div class="issue-meta">
+                <span class="issue-num">第 84 期</span>
+                <span>覆盖时段：2026年12月14日 – 20日</span>
+                <span>发布日期：2026年12月21日</span>
+                <span>Cisco GSC 可持续发展团队 · 内部参考</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <main>
+            <!-- 执行摘要 -->
+            <div class="section">
+                <div class="section-title">执行摘要</div>
+                <p>本周，越南修订《电力法》从新闻标题进入实施细节。12月15日，越南驻加拿大贸易处援引《越南经济时报》发布分析，明确了与企业采购方最相关的条款：直接购电协议（DPPA）交易中的系统成本必须按电网使用量透明分摊，终结了长期困扰屋顶光伏+储能合同的重复收费与交叉补贴模糊地带；电池储能系统（BESS）首次获得完整法律框架，涵盖投资、并网、运营、定价与辅助服务。该法由第16届国会通过，将于2027年6月1日生效（海上风电勘察条款7月1日生效），同时确立了分时零售电价与国家成本补偿机制。背景是到2030年装机容量必须从2026年9月的约9.38万兆瓦翻倍以上至18.3万–23.6万兆瓦。省级层面的落地也在推进：12月16日，西宁省工贸厅为150余家工业用电大户宣讲第57/2025、58/2025号法令及第243/2026号法令修订内容，包括屋顶光伏余电上网比例由20%提高至50%。</p>
+                <p>第二个信号格外直接：数周以来，思科首次成为情报主角。12月17日，思科新闻室发布了对能源网络系统副总裁兼总经理 Denise Lee 的访谈，地点在南极半岛的科考船"麦哲伦探索者号"上——访谈确认思科已在全产品组合中标准化五项关键能耗指标，并介绍了与 Panduit 合作开发的故障管理供电（FMP，触摸安全供电）技术，可省去多次交直流转换与分布式不间断电源（UPS），以及正在制作的纪录片《A Better Way》，倡导更小、更分散、可实现净中性或再生、并且能够"不用水"运行的数据中心。结合12月18日全国能源工作会议上中国宣布煤电发电量占比历史性降至50%以下、每10度电有近4度为绿电，本周传递的信息很清晰：政策轨道与产品级计量轨道正在交汇——这为供应商脱碳与披露打开了一个难得且可操作的窗口。</p>
+            </div>
+
+            <!-- Top 3 -->
+            <div class="section">
+                <div class="section-title">Top 3 本周最值得行动的发现</div>
+
+                <h2 class="item-title">1. 越南修订《电力法》：终结 DPPA 重复收费，储能首次获得完整法律框架</h2>
+                <div class="impact-score">紧迫性/关联度评分：9.3 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:93%"></div></div>
+                <p>本周对修订《电力法》（第44/2026/QH16号法律，11月21日通过，2027年6月1日生效；海上风电勘察条款7月1日生效）的解读密集发布。该法将第253/2025/QH15号决议的特殊机制纳入法律，并直指长期阻碍企业绿色电力采购的两大问题。其一，DPPA 系统成本必须按电网使用量透明分摊，防止重复收费与交叉补贴。其二，储能首次获得全面法律依据，覆盖投资、并网、运营、定价与辅助服务。该法还扩大了纳入规划项目的投资政策审批豁免，使中标电价与购电合同条款具有约束力，引入分时零售电价（技术条件允许时也适用于居民用户），并建立了在宏观稳定或社会福利目标下电价未能及时调整时对电力企业的成本补偿机制。规模巨大：按第70-NQ/TW号决议，到2030年装机须达18.3万–23.6万兆瓦、发电量5600亿–6240亿千瓦时，而2026年9月装机仅约9.38万兆瓦；2026年夏季峰值负荷达5.7537万兆瓦，同比增长6%。但实施法令与通告仍待政府及工贸部出台，部分电力设备价格同比上涨20%–40%——因此该法只是起点，而非终点。与此同时，第243/2026号法令已将屋顶光伏余电上网上限由实际逆变器输出电量的20%提高至50%，储能放电也可计入可交易余电。</p>
+                <div class="cisco-relevance">
+                    <strong>对思科的重要性</strong>
+                    <p>这是本周对思科越南制造及供应商基础意义最大的去风险事件。DPPA 成本透明分摊消除了侵蚀专线与并网绿电经济性的重复收费惩罚；储能的法定框架使屋顶光伏+储能从试点变为可融资的采购路径，用于范围二减排。50%余电上限与分时电价改变了工厂场址的负荷曲线测算，直接关系到FY27供应商水/能源SOP及RE100导向的供应商评分。需注意：实施法令尚未出台，法律2027年6月才生效，因此近期采购决策仍应按现行第57/58/243号法令建模，而非依据未来法条。</p>
+                </div>
+                <div class="source-line"><a class="source" href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加拿大贸易处 / VnEconomy ↗</a> &nbsp;·&nbsp; <a class="source" href="https://hcmtimes.com/vietnam-s-amended-electricity-law-sets-utility-cost-compensation-and-direct-power-rules-for-june-2027" target="_blank" rel="noopener">Ho Chi Minh Times ↗</a> &nbsp;·&nbsp; <a class="source" href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power ↗</a></div>
+
+                <h2 class="item-title" style="margin-top:36px;">2. 思科《A Better Way》：全组合能耗指标、故障管理供电与"无水"数据中心愿景</h2>
+                <div class="impact-score">紧迫性/关联度评分：9.0 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:90%"></div></div>
+                <p>12月17日，思科新闻室发布对能源网络系统副总裁兼总经理 Denise Lee 的访谈，录制于南极半岛"麦哲伦探索者号"科考船上——此行由 NTT DATA 与极地探险家 Robert Swan 联合组织，70余位来自企业、学术界与产业界的代表参加，也是 Swan 的最后一次探险。Lee 五年前创立了思科工程可持续发展办公室，她在访谈中确认，思科已在全产品组合中建立五项关键能耗指标，并以法规与合规数据为支撑。她还详细介绍了故障管理供电（FMP）——在以太网供电（PoE）基础上发展的触摸安全供电技术，与 Panduit 合作推出交换机方案，可消除多次交直流转换和分布式UPS，在提升安全性与效率的同时减少材料使用、简化安装。这两项技术均出现在思科正在制作的纪录片《A Better Way》中，该片旨在推动更小、更分散、净中性或再生型的数据中心，并明确提出可"不用水"运行。NTT 是思科35年的合作伙伴，也是FMP早期支持者，双方正面向AI时代关键基础设施开发集成方案。此访谈延续了12月8日CSO Colin Seward 发布的《Plan for Possible》更新：三大支柱（产品与价值链、基础设施系统、社区与生态系统）、100%新产品及包装纳入循环设计原则，以及FY25按采购额计88%的元器件、制造与物流供应商设有公开的绝对温室气体减排目标。</p>
+                <div class="cisco-relevance">
+                    <strong>对思科的重要性</strong>
+                    <p>这是一手战略信号，而非第三方评论。五项标准化能耗指标与可持续发展数据基础，正是FY27供应商计划所需的可比性底座——否则供应商产品碳足迹与用水数据只能是零散陈述。FMP"省去分布式UPS、减少转换"的主张与"无水数据中心"叙事，为思科面向超大规模客户及ESG评级供应商谈范围二与用水强度提供了可信的产品语言。"思科及供应商运营所在地"与社区/生态系统支柱的明确关联，为把供应商水管理纳入同一报告主干（而非另做一套幻灯片）打开了入口。</p>
+                </div>
+                <div class="source-line"><a class="source" href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 / Colin Seward ↗</a></div>
+
+                <h2 class="item-title" style="margin-top:36px;">3. 老挝光储进入二期：150兆瓦交流侧 + 45兆瓦时储能，水电联动在即；中老"证电合一"跨境交易落地</h2>
+                <div class="impact-score">紧迫性/关联度评分：8.7 / 10</div>
+                <div class="impact-bar"><div class="impact-fill" style="width:87%"></div></div>
+                <p>本周详细报道的老挝占巴塞省孔县 Phonsa-at 可再生能源项目，正在检验跨境清洁电力能否"足够稳定"以支撑长期企业购电协议。项目由 Charoen Sekong Energy（CSE）全额投资，约1.58亿美元、占地229公顷，安装251,216块720瓦双面组件，装机181兆瓦（直流侧）/150兆瓦（交流侧）。一期于12月7日投运，向柬埔寨国家电力公司（EDC）输送100兆瓦电力，配套22.5兆瓦时储能；计划于12月15日启动的二期将交流侧提升至150兆瓦、储能增至45兆瓦时；计划2027年1月15日启动的三期将与168兆瓦 Nam Pakxong 水电站联合运行，形成"光伏+储能+水电"联合调度。全部建成后预计年发电量约2.93亿千瓦时、年收入约2300万美元。柬埔寨已表示计划自2026年起增加从老挝进口300兆瓦光伏及水电，EDC、老挝国家电力与东盟能源中心已于5月签署跨境电网联合研究框架协议。中老走廊并行迎来里程碑：中广核老挝北部100万千瓦光伏基地完成全国首单"证电合一"跨境绿电交易，10万千瓦时清洁电力以实体形式送入云南并同步划转绿证——此前老挝工贸部于7月31日确认中国绿证核发，中国国家能源局于9月18日批复同意回送电量核发绿证。</p>
+                <div class="cisco-relevance">
+                    <strong>对思科的重要性</strong>
+                    <p>"稳定到可签约"是跨境绿电进入供应商RE100与DPPA策略的门槛，而"光伏+储能+水电"调度组合正是实现路径——45兆瓦时储能用于平滑傍晚高峰，而非简单搬移电量。对思科泰国与越南供应商布局而言，老挝—柬埔寨及中老走廊扩大了屋顶光伏之外的中长期REC/PPA选择。"证电合一"模式对Module 5.11式披露尤为相关：环境权益与实体交割绑定，降低范围二声明的重复计算风险，可作为审核供应商可再生电力凭证时的参考先例。</p>
+                </div>
+                <div class="source-line"><a class="source" href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://news.goalfore.cn/latest/detail/111325.html" target="_blank" rel="noopener">国复咨询 ↗</a> &nbsp;·&nbsp; <a class="source" href="https://finance.sina.com.cn/wm/2026-12-05/doc-inkcahsu8131901.shtml" target="_blank" rel="noopener">新浪财经 / 中广核 ↗</a></div>
+            </div>
+
+            <!-- 关键数据点 -->
+            <div class="section">
+                <div class="section-title">关键数据点</div>
+                <div class="data-grid">
+                    <div class="data-card">
+                        <div class="data-metric">18.3万–23.6万兆瓦</div>
+                        <div class="data-label">越南2030年装机目标</div>
+                        <div class="data-trend">▲ 发电量目标5600亿–6240亿千瓦时，对比2026年9月约9.38万兆瓦装机——四年内需翻倍以上；2026年夏季峰值5.7537万兆瓦（+6%）。</div>
+                        <div class="source-line"><a class="source" href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加贸易处 / VnEconomy ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">50%</div>
+                        <div class="data-label">越南屋顶光伏余电上网上限</div>
+                        <div class="data-trend">▲ 第243/2026号法令将上限由20%提高至实际逆变器输出电量的50%；屋顶光伏充电的储能放电也可计入可交易余电。</div>
+                        <div class="source-line"><a class="source" href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">5项</div>
+                        <div class="data-label">思科全组合能耗指标</div>
+                        <div class="data-trend">▲ 工程可持续发展办公室在全产品组合中标准化五项关键能耗指标——产品碳足迹与能耗声明的数据主干。</div>
+                        <div class="source-line"><a class="source" href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">88%</div>
+                        <div class="data-label">思科设公开减排目标的供应商</div>
+                        <div class="data-trend">▲ FY25按采购额计，88%的元器件、制造与物流供应商设有公开的绝对温室气体减排目标；100%新产品及包装纳入循环设计原则。</div>
+                        <div class="source-line"><a class="source" href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">45兆瓦时</div>
+                        <div class="data-label">老挝Phonsa-at二期储能</div>
+                        <div class="data-trend">▲ 12月15日起150兆瓦交流侧光伏配45兆瓦时储能；2027年1月15日接入168兆瓦水电；全面投运年发电约2.93亿千瓦时。</div>
+                        <div class="source-line"><a class="source" href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 ↗</a></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-metric">94倍</div>
+                        <div class="data-label">智利马波乔河锰超标</div>
+                        <div class="data-trend">▼ 洛斯布隆塞斯铜矿事故后，马波乔河锰浓度达灌溉上限的94倍；8座水处理设施中6座停运三周。</div>
+                        <div class="source-line"><a class="source" href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 / 生意社 ↗</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 战略建议 -->
+            <div class="section">
+                <div class="section-title">战略建议</div>
+                <div class="rec-block">
+                    <h3>短期（0–3 个月）</h3>
+                    <ul>
+                        <li>按修订法透明成本分摊规则及第243号法令50%余电上限，重新测算越南重点供应商DPPA经济性；在承诺FY27采购前，明确测试分时电价如何改变屋顶光伏+储能的投资回收。</li>
+                        <li>将思科五项标准化能耗指标及可持续发展数据基础与FY27供应商水/能源SOP的数据字段对齐，使供应商产品碳足迹、能耗与用水证据落入同一套可比报告主干。</li>
+                        <li>把洛斯布隆塞斯事件纳入水风险观察清单：以WRI Aqueduct与WWF水风险过滤器筛查铜及电池材料供应商，并在下一轮供应商水问卷中索取处理设施失效与排放应急预案证据。</li>
+                    </ul>
+                </div>
+                <div class="rec-block">
+                    <h3>中期（3–12 个月）</h3>
+                    <ul>
+                        <li>为2027年6月1日法律生效做准备，跟踪工贸部关于DPPA系统成本分摊、储能辅助服务定价与电力企业成本补偿机制的实施法令；在供应商合同续签前向采购团队做专项简报。</li>
+                        <li>评估老挝—柬埔寨"光伏+储能+水电"走廊及中老"证电合一"模式，作为泰国与越南供应商的REC/PPA选项，并在范围二证据规则中写入防重复计算条款。</li>
+                        <li>将《A Better Way》的主张——减少交直流转换、取消分布式UPS、无水运行——转化为客户与供应商联合能效试点，把思科基础设施产品与可量化的供应商能耗、用水结果挂钩。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 方法说明 -->
+            <div class="section">
+                <div class="section-title">方法说明</div>
+                <div class="methodology">
+                    <p><strong>范围与选题：</strong>本期覆盖2026年12月14日至20日。选题来自对五大主题（越南电力政策、东南亚绿能/储能/电网、思科可持续发展、供应链水风险、净零进展）的一次性英文情报扫描。Top 3按影响评分（0–10）排序，权重为：对思科供应链及FY27目标的直接影响（50%）、12个月内可操作性（30%）、新颖性与核实质量（20%）。中英文版使用完全相同的选题、影响评分与数据点；中文版为翻译与本地化，非重新选题或重新搜索。</p>
+                    <p><strong>信源核验：</strong>以下所有引用链接均已于2026年12月21日核实可访问（HTTP 200）。影响评分在两个语言版本中保持一致。时点说明：思科《Plan for Possible》博客日期为2026年12月8日，中广核跨境绿电交易报道日期为12月5日，二者仅作为本周进展的背景语境，不计为本周新增情报。Phonsa-at二期日期（12月15日）在本周来源中表述为"计划"，对外引用前请确认实际投运情况。</p>
+                    <ul class="source-list">
+                        <li><a class="source" href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加拿大贸易处 / VnEconomy — 修订《电力法》：DPPA成本分摊、储能框架、2030年183–236吉瓦（2026年12月15日）↗</a></li>
+                        <li><a class="source" href="https://hcmtimes.com/vietnam-s-amended-electricity-law-sets-utility-cost-compensation-and-direct-power-rules-for-june-2027" target="_blank" rel="noopener">Ho Chi Minh Times — 2027年6月生效的成本补偿与直接购电规则 ↗</a></li>
+                        <li><a class="source" href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power — 越南DPPA与屋顶光伏规则：第57/58/243号法令、50%余电上限 ↗</a></li>
+                        <li><a class="source" href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 — 来自南极半岛的全球行动倡议（2026年12月17日）↗</a></li>
+                        <li><a class="source" href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 / Colin Seward — 更新可持续发展战略《Plan for Possible》（2026年12月8日）↗</a></li>
+                        <li><a class="source" href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 — Phonsa-at 181兆瓦光伏配储能开始向柬埔寨供电 ↗</a></li>
+                        <li><a class="source" href="https://news.goalfore.cn/latest/detail/111325.html" target="_blank" rel="noopener">国复咨询 — Phonsa-at分期计划、22.5/45兆瓦时储能、168兆瓦水电联动 ↗</a></li>
+                        <li><a class="source" href="https://finance.sina.com.cn/wm/2026-12-05/doc-inkcahsu8131901.shtml" target="_blank" rel="noopener">新浪财经 / 中国电力报 — 全国首单"证电合一"跨境绿电交易 ↗</a></li>
+                        <li><a class="source" href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 / 生意社 — 洛斯布隆塞斯铜矿水污染事故（2026年12月17日）↗</a></li>
+                        <li><a class="source" href="https://news.gmw.cn/2026-12/20/content_39162048.htm" target="_blank" rel="noopener">光明日报 — 2027年全国能源工作会议：煤电低于50%、40%绿电 ↗</a></li>
+                        <li><a class="source" href="https://studioxnews.ca/?sx_epaper=21146" target="_blank" rel="noopener">StudioX News — 加拿大第九次国家信息通报与净零行动计划（2026年12月17日）↗</a></li>
+                        <li><a class="source" href="https://iea.org/data-and-statistics/charts/number-of-ndcs-submitted-in-the-ndc-30-round-by-content-2024-2026" target="_blank" rel="noopener">IEA — NDC 3.0 按内容统计，2026年12月18日更新 ↗</a></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="side-box">
+                <h3>智能信号</h3>
+                <ul>
+                    <li><strong>中国电网拐点：</strong>12月18日全国能源工作会议披露，煤电发电量占比历史性降至50%以下，2026年底光伏约13.8亿千瓦、风电7.3亿千瓦——每10度电有4度为绿电。<a href="https://news.gmw.cn/2026-12/20/content_39162048.htm" target="_blank" rel="noopener">光明日报 ↗</a></li>
+                    <li><strong>实体水风险正在发生：</strong>英美资源洛斯布隆塞斯铜矿事故致8座水处理设施中6座停运三周，马波乔河锰超标达灌溉上限94倍——铜与电池材料的供应链连续性案例。<a href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 ↗</a></li>
+                    <li><strong>净零问责：</strong>加拿大12月17日提交第九次国家信息通报及第二次双年度透明度报告，以2005年以来电力部门减排57%为基础，配套2050年前电网容量、电气化占比与能源生产率"三个翻倍"的净零行动计划。<a href="https://studioxnews.ca/?sx_epaper=21146" target="_blank" rel="noopener">StudioX News ↗</a></li>
+                    <li><strong>NDC追踪：</strong>IEA于12月18日更新NDC 3.0内容追踪器，数据截止2026年12月11日；2026版统计因美国1月27日退出而不再计入其NDC。<a href="https://iea.org/data-and-statistics/charts/number-of-ndcs-submitted-in-the-ndc-30-round-by-content-2024-2026" target="_blank" rel="noopener">IEA ↗</a></li>
+                </ul>
+            </div>
+            <div class="side-box">
+                <h3>前瞻事件日历</h3>
+                <ul>
+                    <li><strong>2027年1月15日</strong> — Phonsa-at三期：168兆瓦 Nam Pakxong 水电接入光伏+45兆瓦时储能联合调度。</li>
+                    <li><strong>2027年6月1日</strong> — 越南修订《电力法》生效（海上风电勘察条款7月1日）；实施法令仍待出台。</li>
+                    <li><strong>2030年</strong> — 越南第70-NQ/TW号决议目标：装机18.3万–23.6万兆瓦、发电量5600亿–6240亿千瓦时。</li>
+                </ul>
+            </div>
+            <div class="side-box">
+                <h3>本周覆盖议题</h3>
+                <ul>
+                    <li><span class="tag">越南政策</span> 修订《电力法》· DPPA成本分摊 · 储能框架 · 50%余电上限</li>
+                    <li><span class="tag">思科</span> 五项能耗指标 · 故障管理供电 · A Better Way · Plan for Possible</li>
+                    <li><span class="tag">东南亚能源</span> 老挝→柬埔寨光储水电 · 证电合一交易 · 东盟电网</li>
+                    <li><span class="tag">水 / 净零</span> 洛斯布隆塞斯水风险 · 中国40%绿电 · 加拿大NDC · IEA NDC 3.0</li>
+                </ul>
+            </div>
+            <div class="side-box">
+                <h3>核心信息来源</h3>
+                <ul>
+                    <li><a href="https://vntradetoca.org/en/power-the-priority" target="_blank" rel="noopener">越南驻加拿大贸易处 ↗</a> — 修订《电力法》</li>
+                    <li><a href="https://etekpower.vn/vietnam-rooftop-solar-dppa-rules" target="_blank" rel="noopener">Etek Power ↗</a> — DPPA与屋顶光伏规则</li>
+                    <li><a href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html" target="_blank" rel="noopener">思科新闻室 ↗</a> — 能耗指标与FMP</li>
+                    <li><a href="https://blogs.cisco.com/?p=501076" target="_blank" rel="noopener">思科博客 ↗</a> — Plan for Possible</li>
+                    <li><a href="https://www.cambodiabusinesswatch.com/economy/laos-cambodia-solar-power-supply" target="_blank" rel="noopener">柬埔寨商业观察 ↗</a> — 老挝光储</li>
+                    <li><a href="https://finance.sina.com.cn/money/nmetal/2026-12-17/doc-inkemcrs6520252.shtml" target="_blank" rel="noopener">新浪财经 ↗</a> — 智利水污染事件</li>
+                    <li><a href="https://news.gmw.cn/2026-12/20/content_39162048.htm" target="_blank" rel="noopener">光明日报 ↗</a> — 中国能源展望</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <div class="footer">
+        <p>Cisco 可持续发展情报简报 · 第84期 · Cisco GSC 可持续发展团队每周一发布</p>
+        <p style="margin-top:6px;">内部参考 · <a href="mailto:dit2@cisco.com">dit2@cisco.com</a> · <a href="archive/">往期归档</a></p>
+    </div>
+</body>
+</html>
